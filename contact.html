@@ -1,113 +1,1137 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
-<title>Contact | BuildX</title>
-<meta name="description" content="Contact BuildX — company details and founding team.">
-<link rel="icon" href="assets/logo.png" type="image/png">
-<link rel="stylesheet" href="assets/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Contact | BuildX Pvt Ltd — Arivon &amp; NutriVend</title>
+  <meta name="description" content="Contact BuildX Pvt Ltd in Salem, India for Arivon 65-inch Smart Interactive Panels, NutriVend protein vending machines, bulk orders, and partnerships.">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================
+       BUILDX PROFESSIONAL CONTACT DESIGN SYSTEM
+       ========================================================== */
+    :root {
+      --bg: #000000;
+      --card-bg: #080c15;
+      --card-elev: #0c1220;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --border-card: rgba(56, 189, 248, 0.45);
+      --text-primary: #ffffff;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --blue-primary: #2563eb;
+      --cyan-accent: #38bdf8;
+      --orange-accent: #f97316;
+      --emerald-green: #10b981;
+      --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-main);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button {
+      background: none;
+      border: none;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+    }
+
+    /* ==========================================================
+       TOP NAVIGATION (Consistent with index.html)
+       ========================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-wrapper {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 12px rgba(37, 99, 235, 0.35));
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-item {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 8px 14px;
+      border-radius: 9999px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .btn-nav-cta {
+      background: #ffffff;
+      color: #000000;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 9999px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-nav-cta:hover {
+      background: #e2e8f0;
+      transform: translateY(-1px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+
+    .mobile-menu-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* ==========================================================
+       SHARED SECTION ELEMENTS & BUTTONS
+       ========================================================== */
+    .eyebrow-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow-line {
+      height: 1px;
+      width: 72px;
+      opacity: 0.35;
+    }
+
+    .eyebrow-line.left {
+      background: linear-gradient(90deg, transparent, #ffffff);
+    }
+
+    .eyebrow-line.right {
+      background: linear-gradient(90deg, #ffffff, transparent);
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 18px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #e2e8f0;
+      backdrop-filter: blur(10px);
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .section-subtitle {
+      font-size: clamp(15px, 1.6vw, 17px);
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 640px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+
+    .btn-pill-white {
+      background: #ffffff;
+      color: #000000;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+      box-shadow: 0 2px 16px rgba(255, 255, 255, 0.16);
+      white-space: nowrap;
+    }
+
+    .btn-pill-white:hover {
+      background: #f1f5f9;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(255, 255, 255, 0.26);
+    }
+
+    .btn-pill-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 14.5px;
+      font-weight: 500;
+      padding: 12px 22px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-pill-ghost:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 30px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ==========================================================
+       HERO SECTION
+       ========================================================== */
+    .hero-section {
+      position: relative;
+      padding: 78px 0 56px;
+      text-align: center;
+    }
+
+    .hero-glow-layer {
+      position: absolute;
+      top: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 820px;
+      height: 380px;
+      background: radial-gradient(ellipse 60% 50% at 50% 50%, #1754ff 0%, #0637b8 42%, #011452 72%, transparent 100%);
+      opacity: 0.85;
+      filter: blur(78px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-title {
+      font-size: clamp(36px, 5.4vw, 60px);
+      font-weight: 700;
+      line-height: 1.09;
+      letter-spacing: -0.035em;
+      color: #ffffff;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-lede {
+      font-size: clamp(16px, 1.8vw, 18px);
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 680px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ==========================================================
+       INQUIRY DESK (PRODUCT PATHS + INTERACTIVE MESSAGE BUILDER)
+       ========================================================== */
+    .section-inquiry {
+      padding: 40px 0 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .inquiry-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .inquiry-paths {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .channel-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 28px;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .channel-card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 28px rgba(37, 99, 235, 0.2);
+    }
+
+    .channel-card.nutri:hover {
+      border-color: rgba(249, 115, 22, 0.5);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 28px rgba(249, 115, 22, 0.16);
+    }
+
+    .channel-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 11px;
+      border-radius: 9999px;
+      width: fit-content;
+      margin-bottom: 14px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #38bdf8;
+    }
+
+    .channel-card.nutri .channel-badge {
+      background: rgba(249, 115, 22, 0.12);
+      border-color: rgba(249, 115, 22, 0.35);
+      color: #fb923c;
+    }
+
+    .channel-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .channel-card p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .channel-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Interactive Message Composer Card */
+    .composer-card {
+      background: #080c15;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 24px;
+      padding: 34px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 36px rgba(23, 84, 255, 0.16);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .composer-header h3 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .composer-header p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .form-grid .field {
+      margin-bottom: 0;
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      letter-spacing: 0.01em;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-family: var(--font-main);
+      font-size: 14px;
+      color: #ffffff;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .field select option {
+      background: #0c1220;
+      color: #ffffff;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--cyan-accent);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 104px;
+    }
+
+    .composer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .copy-email-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--cyan-accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 8px 14px;
+      border-radius: 9999px;
+      transition: all 0.2s ease;
+    }
+
+    .copy-email-btn:hover {
+      background: rgba(56, 189, 248, 0.2);
+      color: #ffffff;
+    }
+
+    /* ==========================================================
+       COMPANY DETAILS SECTION
+       ========================================================== */
+    .section-details {
+      padding: 70px 0 90px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      position: relative;
+      z-index: 1;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .info-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 22px;
+      padding: 32px 28px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .info-card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 25px rgba(37, 99, 235, 0.22);
+    }
+
+    .info-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(37, 99, 235, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cyan-accent);
+      margin-bottom: 18px;
+    }
+
+    .info-card h3 {
+      font-size: 19px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .info-card p {
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+
+    .info-card a {
+      color: #38bdf8;
+      transition: color 0.2s;
+    }
+
+    .info-card a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* ==========================================================
+       FOUNDING TEAM SECTION
+       ========================================================== */
+    .section-team {
+      padding: 85px 0 110px;
+      background: linear-gradient(180deg, #000000 0%, #050811 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      position: relative;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+    }
+
+    .founder {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 20px 16px 22px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .founder:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6), 0 0 24px rgba(37, 99, 235, 0.22);
+    }
+
+    .founder .photo {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #161a24, #080c14);
+      margin-bottom: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .founder .name {
+      font-weight: 700;
+      font-size: 16px;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .founder .role {
+      font-size: 12.5px;
+      color: #38bdf8;
+      margin-top: 5px;
+      font-weight: 500;
+    }
+
+    /* ==========================================================
+       FOOTER (Consistent with index.html)
+       ========================================================== */
+    .site-footer {
+      padding: 48px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: #000000;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 24px;
+    }
+
+    .footer-brand img {
+      height: 30px;
+      width: auto;
+      margin-bottom: 8px;
+    }
+
+    .footer-tagline {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .footer-link {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      transition: color 0.2s;
+    }
+
+    .footer-link:hover {
+      color: #ffffff;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================== */
+    @media (max-width: 1024px) {
+      .team-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .inquiry-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 840px) {
+      .nav-menu,
+      .btn-nav-cta {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .composer-card {
+        padding: 24px 20px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .hero-title {
+        font-size: 34px;
+      }
+
+      .footer-top,
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html"><img src="assets/logo.png" alt="BuildX"></a>
-    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
-    </button>
-    <nav class="nav">
-      <a href="nutrivend/index.html">NutriVend</a>
-      <a href="contact.html">Contact</a>
-      <a href="terms.html">Terms</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="refund.html">Refund Policy</a>
-    </nav>
-  </div>
-</header>
+  <!-- ======================== SITE HEADER ======================== -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a class="brand" href="index.html" aria-label="BuildX Home">
+        <img src="assets/logo.png" alt="BuildX — Innovate. Automate. Elevate.">
+      </a>
 
-<section class="section dark">
-  <div class="wrap reveal">
-    <div class="eyebrow">Get in touch</div>
-    <h1>Contact BuildX</h1>
-    <p class="lede" style="margin-top:24px;">Questions about a machine, a bulk order, or partnering with us — reach out and we'll get back to you.</p>
-  </div>
-</section>
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html#about" class="nav-item">What We Do</a>
+        <a href="index.html#products" class="nav-item">Products</a>
+        <a href="index.html#arivon" class="nav-item">Arivon</a>
+        <a href="index.html#nutrivend" class="nav-item">NutriVend</a>
+        <a href="index.html#gallery" class="nav-item">Gallery</a>
+        <a href="contact.html" class="nav-item active">Contact</a>
+      </nav>
 
-<section class="section">
-  <div class="wrap reveal">
-    <div class="eyebrow">Company details</div>
-    <h2>Where to find us.</h2>
-    <div class="info-grid">
-      <div class="card bracket info-card">
-        <h3>Registered office</h3>
-        <p class="lede" style="font-size:15px; margin-top:12px;">
-          Periya pudur,<br>
-          Salem, Tamilnadu — 636007<br>
-          India
-        </p>
-      </div>
-      <div class="card bracket info-card">
-        <h3>Reach us</h3>
-        <p class="lede" style="font-size:15px; margin-top:12px;">
-          Email: <a href="mailto:buildxorg@gmail.com" style="color:var(--accent);">buildxorg@gmail.com</a><br>
-          Phone: <a href="tel:+91 9025434689" style="color:var(--accent);">+91 9025434689</a><br>
-          Support: Mon–Sat, 10 AM – 6 PM IST
-        </p>
-      </div>
-      <div class="card bracket info-card">
-        <h3>Business info</h3>
-        <p class="lede" style="font-size:15px; margin-top:12px;">
-          BuildX Pvt Ltd
-        </p>
+      <div class="nav-cta">
+        <a href="index.html#products" class="btn-nav-cta">Explore Products</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
       </div>
     </div>
-  </div>
-</section>
+  </header>
 
-<section class="section band">
-  <div class="wrap reveal">
-    <div class="eyebrow">Founding team</div>
-    <h2>Five people, one machine shop.</h2>
-    <div class="team-grid" style="margin-top:40px;">
-      <div class="founder">
-        <img class="photo" src="assets/founders/sriram.png" alt="Sriram" onerror="const d=document.createElement('div');d.className='photo';d.style.cssText='display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:32px;font-weight:600;color:var(--accent);background:linear-gradient(135deg,#16161a,#0a0a0d);';d.textContent=this.alt.charAt(0);this.replaceWith(d)">
-        <div class="info"><div class="name">Sriram</div><div class="role">Chief Executive Officer</div></div>
+  <!-- ======================== HERO SECTION ======================== -->
+  <section class="hero-section">
+    <div class="hero-glow-layer"></div>
+
+    <div class="container">
+      <div class="eyebrow-container">
+        <div class="eyebrow-line left"></div>
+        <div class="eyebrow-pill">Get in Touch &bull; BuildX Pvt Ltd</div>
+        <div class="eyebrow-line right"></div>
       </div>
-      <div class="founder">
-        <img class="photo" src="assets/founders/rajesh.png" alt="Rajesh Kumar" onerror="const d=document.createElement('div');d.className='photo';d.style.cssText='display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:32px;font-weight:600;color:var(--accent);background:linear-gradient(135deg,#16161a,#0a0a0d);';d.textContent=this.alt.charAt(0);this.replaceWith(d)">
-        <div class="info"><div class="name">Rajesh Kumar</div><div class="role">Chief Technology Officer</div></div>
-      </div>
-      <div class="founder">
-        <img class="photo" src="assets/founders/santhosh.png" alt="Santhosh" onerror="const d=document.createElement('div');d.className='photo';d.style.cssText='display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:32px;font-weight:600;color:var(--accent);background:linear-gradient(135deg,#16161a,#0a0a0d);';d.textContent=this.alt.charAt(0);this.replaceWith(d)">
-        <div class="info"><div class="name">Santhosh</div><div class="role">Chief Product Officer</div></div>
-      </div>
-      <div class="founder">
-        <img class="photo" src="assets/founders/vetrivel.png" alt="Vetrivel" onerror="const d=document.createElement('div');d.className='photo';d.style.cssText='display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:32px;font-weight:600;color:var(--accent);background:linear-gradient(135deg,#16161a,#0a0a0d);';d.textContent=this.alt.charAt(0);this.replaceWith(d)">
-        <div class="info"><div class="name">Vetrivel</div><div class="role">Chief Sales Officer</div></div>
-      </div>
-      <div class="founder">
-        <img class="photo" src="assets/founders/darshanik.png" alt="Darshanik" onerror="const d=document.createElement('div');d.className='photo';d.style.cssText='display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:32px;font-weight:600;color:var(--accent);background:linear-gradient(135deg,#16161a,#0a0a0d);';d.textContent=this.alt.charAt(0);this.replaceWith(d)">
-        <div class="info"><div class="name">Darshanik</div><div class="role">Chief Marketing Officer</div></div>
+
+      <h1 class="hero-title">Talk directly with the<br>BuildX team.</h1>
+      <p class="hero-lede">
+        Whether you are deploying <strong>Arivon 65&quot; Smart Interactive Panels</strong> in a school, ordering <strong>NutriVend</strong> protein dispensers for your gym or campus, or exploring a partnership — reach out and we'll respond promptly.
+      </p>
+
+      <div class="pill-row">
+        <a class="btn-pill-white" href="mailto:contact@buildx.org.in">Email contact@buildx.org.in →</a>
+        <a class="btn-pill-ghost" href="tel:+919943493318">Call +91 99434 93318</a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <span class="mono">© 2026 BUILDX</span>
-    <div class="footer-links">
-      <a href="terms.html">Terms</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="refund.html">Refund Policy</a>
-      <a href="contact.html">Contact</a>
-      <a href="mailto:hello@buildx.in">hello@buildx.in</a>
+  <!-- ======================== PRODUCT INQUIRY DESK & COMPOSER ======================== -->
+  <section class="section-inquiry">
+    <div class="container">
+      <div class="inquiry-layout">
+
+        <!-- Left Column: Product-Specific Contact Paths -->
+        <div class="inquiry-paths">
+          <div class="channel-card">
+            <div>
+              <span class="channel-badge">Arivon EdTech &bull; Schools</span>
+              <h3>Arivon 65&quot; Smart Panels &amp; AI Suite</h3>
+              <p>
+                Book a live classroom demonstration, request institutional quotations for 65&quot; 4K UHD Interactive Flat Panels, or schedule onboarding for the 4-app school AI ecosystem.
+              </p>
+            </div>
+            <div class="channel-actions">
+              <button type="button" class="btn-pill-white" onclick="presetTopic('Arivon 65-inch Smart Panel Demo & Quote')">Request Arivon Demo</button>
+              <a class="btn-pill-ghost" href="assets/arivon/Arivon_65in_Smart_Interactive_Panel_Catalogue.pdf" target="_blank" rel="noopener">Panel Catalogue (PDF)</a>
+            </div>
+          </div>
+
+          <div class="channel-card nutri">
+            <div>
+              <span class="channel-badge">NutriVend &bull; Automated Retail</span>
+              <h3>NutriVend Protein Vending Machines</h3>
+              <p>
+                Inquire about single-unit or multi-location NutriVend machine orders, gym and campus placements, custom canister blends, or UPI payment configuration.
+              </p>
+            </div>
+            <div class="channel-actions">
+              <button type="button" class="btn-pill-white" onclick="presetTopic('NutriVend Machine Order & Pricing Inquiry')">Inquire About NutriVend</button>
+              <a class="btn-pill-ghost" href="nutrivend/index.html">View NutriVend Specs →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Clean Interactive Email Composer -->
+        <div class="composer-card" id="inquiryFormCard">
+          <div class="composer-header">
+            <h3>Send an Inquiry</h3>
+            <p>Fill out your details below to compose a direct message to our engineering and sales desk.</p>
+          </div>
+
+          <form id="inquiryForm" onsubmit="handleInquirySubmit(event)">
+            <div class="form-grid">
+              <div class="field">
+                <label for="inqName">Your Name</label>
+                <input id="inqName" type="text" placeholder="e.g. Karthik Sundaram" required>
+              </div>
+              <div class="field">
+                <label for="inqOrg">School / Gym / Organization</label>
+                <input id="inqOrg" type="text" placeholder="e.g. Apex Public School">
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="inqPhone">Phone / WhatsApp</label>
+                <input id="inqPhone" type="tel" placeholder="+91 98XXX XXXXX">
+              </div>
+              <div class="field">
+                <label for="inqTopic">Product / Inquiry Type</label>
+                <select id="inqTopic">
+                  <option value="Arivon 65-inch Smart Panel Demo & Quote">Arivon Smart Panel &amp; AI Suite</option>
+                  <option value="NutriVend Machine Order & Pricing Inquiry">NutriVend Machine Order</option>
+                  <option value="Bulk / Institutional Partnership">Bulk / Institutional Partnership</option>
+                  <option value="Technical Support & Warranty">Technical Support &amp; Warranty</option>
+                  <option value="General Inquiry">General Inquiry</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="inqMessage">Message</label>
+              <textarea id="inqMessage" placeholder="Tell us about your school, gym, quantity needed, or city..." required></textarea>
+            </div>
+
+            <div class="composer-footer">
+              <button type="submit" class="btn-pill-white">Open in Email App →</button>
+              <button type="button" class="copy-email-btn" id="copyEmailBtn" onclick="copyBuildXEmail()">Copy contact@buildx.org.in</button>
+            </div>
+          </form>
+        </div>
+
+      </div>
     </div>
-  </div>
-</footer>
+  </section>
 
-<script src="assets/site.js"></script>
+  <!-- ======================== COMPANY DETAILS ======================== -->
+  <section class="section-details">
+    <div class="container">
+      <div class="eyebrow-container">
+        <div class="eyebrow-line left"></div>
+        <div class="eyebrow-pill">Company Details</div>
+        <div class="eyebrow-line right"></div>
+      </div>
+
+      <h2 class="section-title">Where to find us.</h2>
+      <p class="section-subtitle">
+        Designed, assembled, and supported from our engineering hub in Salem, Tamil Nadu.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <h3>Registered Office</h3>
+          <p>
+            Periya Pudur,<br>
+            Salem, Tamil Nadu — 636007<br>
+            India
+          </p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </div>
+          <h3>Direct Contact</h3>
+          <p>
+            Email: <a href="mailto:contact@buildx.org.in">contact@buildx.org.in</a><br>
+            Phone: <a href="tel:+919943493318">+91 99434 93318</a><br>
+            Hours: Mon–Sat, 10:00 AM – 6:00 PM IST
+          </p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+            </svg>
+          </div>
+          <h3>Corporate Information</h3>
+          <p>
+            <strong>BuildX Pvt Ltd</strong><br>
+            Hardware &amp; AI Systems Engineering<br>
+            Flagship Lines: Arivon &amp; NutriVend
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== FOUNDING TEAM ======================== -->
+  <section class="section-team">
+    <div class="container">
+      <div class="eyebrow-container">
+        <div class="eyebrow-line left"></div>
+        <div class="eyebrow-pill">Leadership &amp; Founding Team</div>
+        <div class="eyebrow-line right"></div>
+      </div>
+
+      <h2 class="section-title">Five builders behind BuildX.</h2>
+      <p class="section-subtitle">
+        Our founding leadership overseeing product engineering, AI software, manufacturing, and deployments.
+      </p>
+
+      <div class="team-grid">
+        <div class="founder">
+          <img class="photo" src="assets/founders/sriram.png" alt="Sriram" onerror="const d=document.createElement('div');d.className='photo';d.style.cssText='display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;color:#38bdf8;background:linear-gradient(135deg,#161a24,#080c14);border:1px solid rgba(255,255,255,0.06);margin-bottom:16px;border-radius:14px;aspect-ratio:1;';d.textContent=this.alt.charAt(0);this.replaceWith(d)">
+          <div class="name">Sriram</div>
+          <div class="role">Chief Executive Officer</div>
+        </div>
+
+        <div class="founder">
+          <img class="photo" src="assets/founders/rajesh.png" alt="Rajesh Kumar" onerror="const d=document.createElement('div');d.className='photo';d.style.cssText='display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;color:#38bdf8;background:linear-gradient(135deg,#161a24,#080c14);border:1px solid rgba(255,255,255,0.06);margin-bottom:16px;border-radius:14px;aspect-ratio:1;';d.textContent=this.alt.charAt(0);this.replaceWith(d)">
+          <div class="name">Rajesh Kumar</div>
+          <div class="role">Chief Technology Officer</div>
+        </div>
+
+        <div class="founder">
+          <img class="photo" src="assets/founders/santhosh.png" alt="Santhosh" onerror="const d=document.createElement('div');d.className='photo';d.style.cssText='display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;color:#38bdf8;background:linear-gradient(135deg,#161a24,#080c14);border:1px solid rgba(255,255,255,0.06);margin-bottom:16px;border-radius:14px;aspect-ratio:1;';d.textContent=this.alt.charAt(0);this.replaceWith(d)">
+          <div class="name">Santhosh</div>
+          <div class="role">Chief Product Officer</div>
+        </div>
+
+        <div class="founder">
+          <img class="photo" src="assets/founders/vetrivel.jpeg" alt="Vetrivel" onerror="const d=document.createElement('div');d.className='photo';d.style.cssText='display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;color:#38bdf8;background:linear-gradient(135deg,#161a24,#080c14);border:1px solid rgba(255,255,255,0.06);margin-bottom:16px;border-radius:14px;aspect-ratio:1;';d.textContent=this.alt.charAt(0);this.replaceWith(d)">
+          <div class="name">Vetrivel</div>
+          <div class="role">Chief Sales Officer</div>
+        </div>
+
+        <div class="founder">
+          <img class="photo" src="assets/founders/darshanik.png" alt="Darshanik" onerror="const d=document.createElement('div');d.className='photo';d.style.cssText='display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;color:#38bdf8;background:linear-gradient(135deg,#161a24,#080c14);border:1px solid rgba(255,255,255,0.06);margin-bottom:16px;border-radius:14px;aspect-ratio:1;';d.textContent=this.alt.charAt(0);this.replaceWith(d)">
+          <div class="name">Darshanik</div>
+          <div class="role">Chief Marketing Officer</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="assets/logo.png" alt="BuildX">
+          <div class="footer-tagline">Innovate &bull; Automate &bull; Elevate</div>
+        </div>
+        <div class="footer-links">
+          <a class="footer-link" href="index.html#arivon">Arivon</a>
+          <a class="footer-link" href="nutrivend/index.html">NutriVend</a>
+          <a class="footer-link" href="index.html#gallery">Gallery</a>
+          <a class="footer-link" href="contact.html">Contact</a>
+          <a class="footer-link" href="terms.html">Terms</a>
+          <a class="footer-link" href="privacy.html">Privacy</a>
+          <a class="footer-link" href="refund.html">Refund Policy</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 BUILDX PVT LTD &bull; SALEM, INDIA</span>
+        <a href="mailto:buildxorg@gmail.com" style="color:#94a3b8;">buildxorg@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================== INTERACTIVE SCRIPT ======================== -->
+  <script>
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const navMenu = document.getElementById('navMenu');
+    if (mobileBtn && navMenu) {
+      mobileBtn.addEventListener('click', () => {
+        const isFlex = navMenu.style.display === 'flex';
+        navMenu.style.display = isFlex ? 'none' : 'flex';
+        mobileBtn.setAttribute('aria-expanded', String(!isFlex));
+        if (!isFlex) {
+          navMenu.style.flexDirection = 'column';
+          navMenu.style.position = 'absolute';
+          navMenu.style.top = '76px';
+          navMenu.style.left = '0';
+          navMenu.style.right = '0';
+          navMenu.style.background = 'rgba(0, 0, 0, 0.96)';
+          navMenu.style.padding = '20px 24px';
+          navMenu.style.borderBottom = '1px solid rgba(255, 255, 255, 0.1)';
+          navMenu.style.boxShadow = '0 20px 40px rgba(0,0,0,0.85)';
+        }
+      });
+      navMenu.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+          if (window.innerWidth <= 840) {
+            navMenu.style.display = 'none';
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+    }
+
+    function presetTopic(topic) {
+      const sel = document.getElementById('inqTopic');
+      const formCard = document.getElementById('inquiryFormCard');
+      if (sel) sel.value = topic;
+      if (formCard) {
+        formCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => {
+          const nameInput = document.getElementById('inqName');
+          if (nameInput) nameInput.focus();
+        }, 350);
+      }
+    }
+
+    function handleInquirySubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('inqName').value.trim();
+      const org = document.getElementById('inqOrg').value.trim();
+      const phone = document.getElementById('inqPhone').value.trim();
+      const topic = document.getElementById('inqTopic').value;
+      const msg = document.getElementById('inqMessage').value.trim();
+
+      const bodyLines = [
+        'Name: ' + name,
+        org ? 'Organization: ' + org : '',
+        phone ? 'Phone / WhatsApp: ' + phone : '',
+        'Topic: ' + topic,
+        '',
+        'Message:',
+        msg
+      ].filter(Boolean);
+
+      const subject = encodeURIComponent('[BuildX Inquiry] ' + topic + (org ? ' — ' + org : ''));
+      const body = encodeURIComponent(bodyLines.join('\n'));
+      window.location.href = 'mailto:contact@buildx.org.in?subject=' + subject + '&body=' + body;
+    }
+
+    function copyBuildXEmail() {
+      const btn = document.getElementById('copyEmailBtn');
+      const email = 'contact@buildx.org.in';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(() => {
+          if (btn) {
+            btn.textContent = 'Copied contact@buildx.org.in ✓';
+            setTimeout(() => { btn.textContent = 'Copy contact@buildx.org.in'; }, 2200);
+          }
+        });
+      }
+    }
+  </script>
 </body>
 </html>

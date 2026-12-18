@@ -1,117 +1,2279 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
-<title>BuildX — We build the machines. You run the business.</title>
-<meta name="description" content="BuildX designs and manufactures unattended vending machines, including NutriVend, a protein shake dispenser built for gyms.">
-<link rel="icon" href="assets/logo.png" type="image/png">
-<link rel="stylesheet" href="assets/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>BuildX — Innovate • Automate • Elevate | Arivon &amp; NutriVend</title>
+  <meta name="description"
+    content="BuildX engineers intelligent hardware and AI platforms: Arivon 65-inch Smart Interactive Panels & AI Education Suite for schools, and NutriVend smart protein vending machines.">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* ==========================================================
+       BUILDX PROFESSIONAL DESIGN SYSTEM
+       ========================================================== */
+    :root {
+      --bg: #000000;
+      --bg-elev: #050811;
+      --card-bg: #080c15;
+      --card-elev: #0c1220;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --border-card: rgba(56, 189, 248, 0.45);
+      --text-primary: #ffffff;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --blue-primary: #2563eb;
+      --blue-glow: #1754ff;
+      --cyan-accent: #38bdf8;
+      --emerald-green: #10b981;
+      --orange-accent: #f97316;
+      --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-main);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button {
+      background: none;
+      border: none;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+    }
+
+    /* ==========================================================
+       TOP NAVIGATION
+       ========================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-wrapper {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 12px rgba(37, 99, 235, 0.35));
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-item {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 8px 14px;
+      border-radius: 9999px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-item:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .btn-nav-cta {
+      background: #ffffff;
+      color: #000000;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 9999px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-nav-cta:hover {
+      background: #e2e8f0;
+      transform: translateY(-1px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+
+    .mobile-menu-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* ==========================================================
+       SHARED SECTION HEADERS & BUTTONS
+       ========================================================== */
+    .eyebrow-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow-line {
+      height: 1px;
+      width: 72px;
+      opacity: 0.35;
+    }
+
+    .eyebrow-line.left {
+      background: linear-gradient(90deg, transparent, #ffffff);
+    }
+
+    .eyebrow-line.right {
+      background: linear-gradient(90deg, #ffffff, transparent);
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 18px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #e2e8f0;
+      letter-spacing: 0.01em;
+      backdrop-filter: blur(10px);
+    }
+
+    .section-title {
+      font-size: clamp(30px, 4.4vw, 48px);
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      font-size: clamp(15px, 1.6vw, 17.5px);
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 660px;
+      margin: 0 auto 52px;
+      text-align: center;
+    }
+
+    .btn-pill-white {
+      background: #ffffff;
+      color: #000000;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 12px 26px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 2px 16px rgba(255, 255, 255, 0.16);
+      white-space: nowrap;
+    }
+
+    .btn-pill-white:hover {
+      background: #f1f5f9;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(255, 255, 255, 0.26);
+    }
+
+    .btn-pill-blue {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 12px 26px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 20px rgba(37, 99, 235, 0.38);
+      white-space: nowrap;
+    }
+
+    .btn-pill-blue:hover {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(56, 189, 248, 0.4);
+    }
+
+    .btn-pill-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 14.5px;
+      font-weight: 500;
+      padding: 12px 24px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-pill-ghost:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .pill-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #34d399;
+      letter-spacing: 0.02em;
+    }
+
+    .dot-pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+      animation: pulseDot 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.4;
+        transform: scale(0.85);
+      }
+    }
+
+    /* ==========================================================
+       HERO SECTION
+       ========================================================== */
+    .hero-section {
+      position: relative;
+      padding: 78px 0 64px;
+      text-align: center;
+      overflow: visible;
+    }
+
+    .hero-glow-layer {
+      position: absolute;
+      top: 250px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 920px;
+      height: 520px;
+      background: radial-gradient(ellipse 60% 50% at 50% 50%, #1754ff 0%, #0637b8 42%, #011452 72%, transparent 100%);
+      opacity: 0.92;
+      filter: blur(72px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-glow-ambient {
+      position: absolute;
+      top: 310px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1140px;
+      height: 600px;
+      background: radial-gradient(ellipse 65% 50% at 50% 50%, rgba(30, 92, 255, 0.28) 0%, rgba(2, 20, 70, 0.1) 60%, transparent 100%);
+      filter: blur(95px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-title {
+      font-size: clamp(38px, 5.6vw, 66px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      color: #ffffff;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-lede {
+      font-size: clamp(16px, 1.8vw, 18.5px);
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin: 0 auto;
+      letter-spacing: -0.01em;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 3-Card Reference-Styled Layered Stage (Short, Clean, Zero Clipping, Zero Blur) */
+    .cards-stage {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 920px;
+      margin: 68px auto 24px;
+    }
+
+    .glass-card {
+      background: #080c14;
+      border-radius: 22px;
+      border: 1px solid rgba(56, 189, 248, 0.44);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), 0 0 30px -6px rgba(23, 84, 255, 0.42);
+      position: relative;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      text-align: left;
+    }
+
+    .card-left {
+      width: 245px;
+      padding: 24px 44px 24px 24px;
+      margin-right: -28px;
+      transform: translateY(-28px);
+      z-index: 1;
+      border: 1px solid rgba(56, 189, 248, 0.52);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), 0 0 28px rgba(30, 92, 255, 0.38), inset 0 0 15px rgba(56, 189, 248, 0.05);
+    }
+
+    .card-left:hover {
+      transform: translateY(-34px);
+      z-index: 4;
+      border-color: rgba(56, 189, 248, 0.78);
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.75), 0 0 40px rgba(56, 189, 248, 0.55);
+    }
+
+    .card-center {
+      width: 345px;
+      padding: 26px;
+      background: #090d16;
+      border: 1.5px solid rgba(56, 189, 248, 0.72);
+      box-shadow: 0 22px 58px rgba(0, 0, 0, 0.78), 0 0 48px -4px rgba(37, 99, 235, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      z-index: 3;
+    }
+
+    .card-center:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.82), 0 0 56px rgba(37, 99, 235, 0.7);
+    }
+
+    .card-right {
+      width: 262px;
+      padding: 24px 24px 24px 48px;
+      margin-left: -28px;
+      transform: translateY(44px);
+      z-index: 1;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), 0 0 28px rgba(30, 92, 255, 0.36);
+    }
+
+    .card-right:hover {
+      transform: translateY(38px);
+      z-index: 4;
+      border-color: rgba(249, 115, 22, 0.7);
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.75), 0 0 40px -8px rgba(249, 115, 22, 0.45);
+    }
+
+    .btn-circle-arrow {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      transition: all 0.2s ease;
+    }
+
+    .btn-circle-arrow:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+    }
+
+    .card-stat-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .bars-equalizer {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 34px;
+      padding: 4px 0;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .bar {
+      flex: 1;
+      background: linear-gradient(180deg, #38bdf8 0%, #1d4ed8 100%);
+      border-radius: 2px;
+      min-width: 2px;
+      opacity: 0.9;
+      transition: height 0.3s ease;
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .card-header-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-badge-blue {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: #2563eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .icon-badge-orange {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: rgba(249, 115, 22, 0.18);
+      border: 1px solid rgba(249, 115, 22, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fb923c;
+      flex-shrink: 0;
+    }
+
+    .card-mini-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .card-mini-stat {
+      font-size: 27px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.15;
+      margin-bottom: 6px;
+      letter-spacing: -0.025em;
+    }
+
+    .card-mini-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+
+    .card-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      margin-bottom: 16px;
+    }
+
+    .channels-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .channel-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+    }
+
+    .channel-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .channel-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 6px #38bdf8;
+      flex-shrink: 0;
+    }
+
+    .channel-dot.orange {
+      background: #fb923c;
+      box-shadow: 0 0 6px #fb923c;
+    }
+
+    .channel-name {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .channel-value {
+      color: #ffffff;
+      font-weight: 600;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .card-footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 13px;
+      font-weight: 600;
+      color: #38bdf8;
+      transition: color 0.2s ease;
+    }
+
+    .card-footer-link:hover {
+      color: #ffffff;
+    }
+
+    .card-footer-link.orange {
+      color: #fb923c;
+    }
+
+    .card-footer-link.orange:hover {
+      color: #ffffff;
+    }
+
+    .pill-mono {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #cbd5e1;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      white-space: nowrap;
+    }
+
+    .pill-orange {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      background: rgba(249, 115, 22, 0.12);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #fb923c;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================
+       FOCUS PILL STRIP
+       ========================================================== */
+    .focus-strip {
+      padding: 54px 0 70px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .logos-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .logo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 20px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 9999px;
+      color: #e2e8f0;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: all 0.25s ease;
+    }
+
+    .logo-pill:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .icon-sparkle {
+      width: 15px;
+      height: 15px;
+      color: #38bdf8;
+    }
+
+    /* ==========================================================
+       WHAT WE DO SECTION
+       ========================================================== */
+    .section-about {
+      padding: 80px 0 96px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .pillar-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 34px 30px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pillar-card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 28px rgba(37, 99, 235, 0.22);
+    }
+
+    .pillar-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--cyan-accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 9999px;
+      padding: 4px 12px;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    .pillar-title {
+      font-size: 21px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .pillar-desc {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================
+       FLAGSHIP PRODUCTS: ARIVON & NUTRIVEND
+       ========================================================== */
+    .section-products {
+      padding: 90px 0 100px;
+      background: linear-gradient(180deg, #000000 0%, #04070f 50%, #000000 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .product-showcase-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .product-feature-card {
+      background: #080c15;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 26px;
+      padding: 42px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .product-feature-card:hover {
+      border-color: rgba(56, 189, 248, 0.48);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 38px rgba(37, 99, 235, 0.2);
+    }
+
+    .product-feature-card.nutrivend-card:hover {
+      border-color: rgba(249, 115, 22, 0.5);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 38px rgba(249, 115, 22, 0.16);
+    }
+
+    .product-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .product-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: contain;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 4px;
+    }
+
+    .product-mark-dark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: contain;
+      background: #111318;
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      padding: 4px;
+    }
+
+    .product-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 9999px;
+    }
+
+    .product-tag.arivon-tag {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #38bdf8;
+    }
+
+    .product-tag.nutri-tag {
+      background: rgba(249, 115, 22, 0.12);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      color: #fb923c;
+    }
+
+    .product-heading {
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      margin-bottom: 14px;
+    }
+
+    .product-desc {
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      margin-bottom: 26px;
+    }
+
+    .specs-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .spec-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .spec-box strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+
+    .spec-box span {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      display: block;
+    }
+
+    .product-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .product-visual-frame {
+      background: radial-gradient(circle at 50% 45%, rgba(37, 99, 235, 0.22), rgba(8, 12, 21, 0.9) 70%);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nutrivend-card .product-visual-frame {
+      background: radial-gradient(circle at 50% 45%, rgba(249, 115, 22, 0.18), rgba(8, 12, 21, 0.95) 70%);
+      border-color: rgba(249, 115, 22, 0.28);
+    }
+
+    .product-visual-frame img {
+      border-radius: 12px;
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .nutrivend-card .product-visual-frame img {
+      object-fit: contain;
+      max-height: 380px;
+    }
+
+    .visual-caption {
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    /* ==========================================================
+       SCHOOL TV & DEPLOYMENT PHOTO GALLERY
+       ========================================================== */
+    .section-gallery {
+      padding: 90px 0 100px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      background: #000000;
+    }
+
+    .gallery-filters {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 9999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .filter-btn.active {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+      font-weight: 600;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .gallery-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 28px rgba(37, 99, 235, 0.22);
+    }
+
+    .gallery-card.hidden-card {
+      display: none;
+    }
+
+    .gallery-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(135deg, #0b1120 0%, #060912 100%);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .gallery-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      transition: transform 0.45s ease;
+    }
+
+    .gallery-card:hover .gallery-media img {
+      transform: scale(1.04);
+    }
+
+    .gallery-badge-overlay {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 3;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(0, 0, 0, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #38bdf8;
+      backdrop-filter: blur(8px);
+    }
+
+    .gallery-badge-overlay.nutri {
+      border-color: rgba(249, 115, 22, 0.45);
+      color: #fb923c;
+    }
+
+    /* Clean architectural placeholder shown until user drops real photo file */
+    .photo-slot-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(37, 99, 235, 0.16), transparent 65%),
+        repeating-linear-gradient(-45deg,
+          rgba(255, 255, 255, 0.015),
+          rgba(255, 255, 255, 0.015) 10px,
+          transparent 10px,
+          transparent 20px);
+      border-bottom: 1px dashed rgba(56, 189, 248, 0.25);
+    }
+
+    .photo-slot-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(37, 99, 235, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #38bdf8;
+      margin-bottom: 10px;
+    }
+
+    .photo-slot-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 4px;
+    }
+
+    .photo-slot-path {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #94a3b8;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .gallery-body {
+      padding: 20px 22px 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .gallery-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+      letter-spacing: -0.015em;
+    }
+
+    .gallery-caption {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .gallery-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .gallery-note {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .gallery-note code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0, 0, 0, 0.9);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 920px;
+      width: 100%;
+      background: #080c15;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9);
+      position: relative;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .lightbox-img {
+      width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+      background: #03050a;
+    }
+
+    .lightbox-bar {
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .lightbox-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .lightbox-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================
+       HOW WE DELIVER (4-STEP WORKFLOW)
+       ========================================================== */
+    .section-steps {
+      padding: 90px 0 100px;
+      background: linear-gradient(180deg, #000000 0%, #050811 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .steps-grid {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .step-card {
+      display: flex;
+      gap: 20px;
+      padding: 30px;
+      background: #080c15;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .step-card:hover {
+      border-color: rgba(56, 189, 248, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .step-badge {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .step-desc {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================
+       CLOSING CTA BANNER
+       ========================================================== */
+    .section-cta {
+      padding: 80px 0 90px;
+    }
+
+    .cta-box {
+      background: radial-gradient(ellipse 80% 90% at 50% 0%, rgba(23, 84, 255, 0.28) 0%, #080c15 70%);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 28px;
+      padding: 56px 36px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .cta-box h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .cta-box p {
+      color: var(--text-secondary);
+      max-width: 580px;
+      margin: 0 auto 30px;
+      font-size: 16px;
+    }
+
+    /* ==========================================================
+       FOOTER
+       ========================================================== */
+    .site-footer {
+      padding: 48px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: #000000;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 24px;
+    }
+
+    .footer-brand img {
+      height: 30px;
+      width: auto;
+      margin-bottom: 8px;
+    }
+
+    .footer-tagline {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .footer-link {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      transition: color 0.2s;
+    }
+
+    .footer-link:hover {
+      color: #ffffff;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================== */
+    @media (max-width: 980px) {
+
+      .pillars-grid,
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .product-feature-card {
+        grid-template-columns: 1fr;
+        padding: 32px;
+      }
+    }
+
+    @media (max-width: 840px) {
+
+      .nav-menu,
+      .btn-nav-cta {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .cards-stage {
+        flex-direction: column;
+        gap: 18px;
+        align-items: center;
+      }
+
+      .card-left,
+      .card-center,
+      .card-right {
+        width: 100%;
+        max-width: 345px;
+        margin: 0 !important;
+        padding: 24px !important;
+        transform: none !important;
+      }
+
+      .hero-glow-layer {
+        width: 100%;
+        height: 400px;
+        top: 240px;
+      }
+
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+
+      .pillars-grid,
+      .gallery-grid,
+      .specs-mini-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .product-feature-card {
+        padding: 24px 20px;
+      }
+
+      .hero-title {
+        font-size: 34px;
+      }
+
+      .footer-top,
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html">
-      <img src="assets/logo.png" alt="BuildX">
-    </a>
-    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
-    </button>
-    <nav class="nav">
-      <a href="nutrivend/index.html">NutriVend</a>
-      <a href="contact.html">Contact</a>
-      <a href="terms.html">Terms</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="refund.html">Refund Policy</a>
-    </nav>
-  </div>
-</header>
+  <!-- ======================== SITE HEADER ======================== -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a class="brand" href="index.html" aria-label="BuildX Home">
+        <img src="assets/logo.png" alt="BuildX — Innovate. Automate. Elevate.">
+      </a>
 
-<section class="section dark">
-  <div class="wrap reveal">
-    <div class="eyebrow">BuildX / Hardware Manufacturer</div>
-    <h1>We build the machines.<br>You run the business.</h1>
-    <p class="lede" style="margin-top:24px;">BuildX designs unattended vending hardware for operators who want a product, not a project. Buy the machine, place it, plug in your payment details — we handle the engineering.</p>
-    <div class="pill-row" style="margin-top:36px;">
-      <a class="btn" href="nutrivend/index.html">View NutriVend →</a>
-      <a class="btn ghost" href="#lineup">Our lineup</a>
-    </div>
-  </div>
-</section>
+      <nav class="nav-menu" id="navMenu">
+        <a href="#about" class="nav-item">What We Do</a>
+        <a href="#products" class="nav-item">Products</a>
+        <a href="#arivon" class="nav-item">Arivon</a>
+        <a href="#nutrivend" class="nav-item">NutriVend</a>
+        <a href="#gallery" class="nav-item">Gallery</a>
+        <a href="contact.html" class="nav-item">Contact</a>
+      </nav>
 
-<section class="section" id="lineup">
-  <div class="wrap reveal">
-    <div class="eyebrow">Product Lineup</div>
-    <h2>One machine live. More in the shop.</h2>
-    <div class="grid cols-2" style="margin-top:44px;">
-      <div class="card bracket">
-        <span class="tag">Shipping now</span>
-        <h3 style="margin-top:18px;">NutriVend</h3>
-        <p class="lede" style="margin-top:10px; font-size:16px;">A protein shake vending machine for gyms. Pours fresh, on demand, straight into the customer's cup.</p>
-        <a class="btn ghost" style="margin-top:22px;" href="nutrivend/index.html">See spec sheet →</a>
-      </div>
-      <div class="card bracket">
-        <span class="tag">In development</span>
-        <h3 style="margin-top:18px;">Next unit</h3>
-        <p class="lede" style="margin-top:10px; font-size:16px;">We're building our second machine. Get in touch if you want early access when it ships.</p>
-        <a class="btn ghost" style="margin-top:22px;" href="mailto:hello@buildx.in">Get in touch →</a>
+      <div class="nav-cta">
+        <a href="contact.html" class="btn-nav-cta">Partner With Us</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
       </div>
     </div>
-  </div>
-</section>
+  </header>
 
-<section class="section dark" id="merchants">
-  <div class="wrap reveal">
-    <div class="eyebrow">Merchants</div>
-    <h2>Live deployments.</h2>
-    <div class="grid cols-3" style="margin-top:44px;">
-      <div class="card bracket">
-        <h3 style="margin-top:18px;">FitZone Gym</h3>
-        <p class="lede" style="margin-top:10px; font-size:16px;">Your premier destination for fitness, bodybuilding, and wellness.</p>
-        <a class="btn ghost" style="margin-top:22px;" href="merchant/fitzone-gym/index.html">View page →</a>
+  <!-- ======================== HERO SECTION ======================== -->
+  <section class="hero-section">
+    <div class="hero-glow-layer"></div>
+    <div class="hero-glow-ambient"></div>
+
+    <div class="container">
+      <div class="eyebrow-container">
+        <div class="eyebrow-line left"></div>
+        <div class="eyebrow-pill">BuildX &bull; Hardware &amp; AI Engineering</div>
+        <div class="eyebrow-line right"></div>
       </div>
-      <div class="card bracket">
-        <h3 style="margin-top:18px;">Protein Hub</h3>
-        <p class="lede" style="margin-top:10px; font-size:16px;">Premium sports nutrition and supplements.</p>
-        <a class="btn ghost" style="margin-top:22px;" href="merchant/protein-hub/index.html">View page →</a>
+
+      <h1 class="hero-title">Engineering Smart Hardware<br>&amp; AI Platforms That Scale.</h1>
+
+      <p class="hero-lede">
+        BuildX designs, engineers, and deploys turnkey technology products for the real world — transforming
+        classrooms with the <strong>Arivon App</strong> &amp; <strong>Arivon Smart Board</strong>, and automating
+        nutrition retail with <strong>NutriVend</strong> dispensers.
+      </p>
+
+      <div class="pill-row">
+        <a class="btn-pill-white" href="#arivon">Explore Arivon App →</a>
+        <a class="btn-pill-blue" href="#nutrivend">Explore NutriVend →</a>
+        <a class="btn-pill-ghost" href="#gallery">Deployment Gallery</a>
       </div>
-      <div class="card bracket">
-        <h3 style="margin-top:18px;">Iron House Fitness</h3>
-        <p class="lede" style="margin-top:10px; font-size:16px;">Old school bodybuilding and strength training facility.</p>
-        <a class="btn ghost" style="margin-top:22px;" href="merchant/iron-house-fitness/index.html">View page →</a>
+
+      <!-- Reference-Styled Layered 3-Card Product Status -->
+      <div class="cards-stage">
+
+        <!-- Left Card: Arivon App (Compact, Reference Style) -->
+        <div class="glass-card card-left">
+          <div class="card-header-mini" style="margin-bottom: 14px;">
+            <div class="icon-badge-blue">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+                <line x1="12" y1="17" x2="12" y2="21" />
+              </svg>
+            </div>
+            <span class="card-mini-title">Arivon App</span>
+          </div>
+          <div class="card-mini-stat" style="font-size: 32px; margin-bottom: 6px;">4 Apps</div>
+          <div class="card-mini-sub" style="margin-bottom: 14px;">With Smart Board</div>
+          <span class="pill-live">
+            <span class="dot-pulse"></span>
+            <span>Live in Schools</span>
+          </span>
+        </div>
+
+        <!-- Center Card: BuildX Current Status (Reference Style) -->
+        <div class="glass-card card-center">
+          <div class="card-top-row" style="margin-bottom: 14px;">
+            <div class="card-header-mini">
+              <div class="icon-badge-blue">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                  <polyline points="2 17 12 22 22 17" />
+                  <polyline points="2 12 12 17 22 12" />
+                </svg>
+              </div>
+              <span class="card-mini-title">BuildX Platforms</span>
+            </div>
+            <a href="#products" class="btn-circle-arrow" aria-label="View BuildX products">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 3.5L10.5 8L6 12.5" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="card-stat-row">
+            <div class="card-mini-stat" style="font-size: 34px; margin-bottom: 0;">2 Live</div>
+            <span class="pill-live">
+              <span class="dot-pulse"></span>
+              <span>Active</span>
+            </span>
+          </div>
+
+          <div class="bars-equalizer" id="equalizer" aria-hidden="true">
+            <div class="bar" style="height: 45%;"></div>
+            <div class="bar" style="height: 60%;"></div>
+            <div class="bar" style="height: 80%;"></div>
+            <div class="bar" style="height: 50%;"></div>
+            <div class="bar" style="height: 90%;"></div>
+            <div class="bar" style="height: 75%;"></div>
+            <div class="bar" style="height: 100%;"></div>
+            <div class="bar" style="height: 65%;"></div>
+            <div class="bar" style="height: 85%;"></div>
+            <div class="bar" style="height: 70%;"></div>
+            <div class="bar" style="height: 95%;"></div>
+            <div class="bar" style="height: 60%;"></div>
+            <div class="bar" style="height: 80%;"></div>
+            <div class="bar" style="height: 100%;"></div>
+            <div class="bar" style="height: 85%;"></div>
+            <div class="bar" style="height: 70%;"></div>
+            <div class="bar" style="height: 90%;"></div>
+            <div class="bar" style="height: 60%;"></div>
+            <div class="bar" style="height: 95%;"></div>
+            <div class="bar" style="height: 75%;"></div>
+            <div class="bar" style="height: 85%;"></div>
+            <div class="bar" style="height: 65%;"></div>
+            <div class="bar" style="height: 100%;"></div>
+            <div class="bar" style="height: 80%;"></div>
+            <div class="bar" style="height: 70%;"></div>
+            <div class="bar" style="height: 90%;"></div>
+            <div class="bar" style="height: 55%;"></div>
+            <div class="bar" style="height: 75%;"></div>
+            <div class="bar" style="height: 90%;"></div>
+            <div class="bar" style="height: 65%;"></div>
+            <div class="bar" style="height: 85%;"></div>
+            <div class="bar" style="height: 70%;"></div>
+            <div class="bar" style="height: 95%;"></div>
+            <div class="bar" style="height: 60%;"></div>
+            <div class="bar" style="height: 50%;"></div>
+            <div class="bar" style="height: 40%;"></div>
+          </div>
+
+          <div class="channels-list">
+            <div class="channel-row">
+              <span class="channel-left"><span class="channel-dot"></span><span class="channel-name">Arivon App</span></span>
+              <span class="channel-value">4 School Apps</span>
+            </div>
+            <div class="channel-row">
+              <span class="channel-left"><span class="channel-dot"></span><span class="channel-name">Smart Board</span></span>
+              <span class="channel-value">65&quot; 4K Touch</span>
+            </div>
+            <div class="channel-row">
+              <span class="channel-left"><span class="channel-dot orange"></span><span class="channel-name">NutriVend</span></span>
+              <span class="channel-value">Protein Vending</span>
+            </div>
+            <div class="channel-row">
+              <span class="channel-left"><span class="channel-dot"></span><span class="channel-name">Bilingual AI</span></span>
+              <span class="channel-value">EN + தமிழ்</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Card: NutriVend (Compact, Reference Style) -->
+        <div class="glass-card card-right">
+          <div class="card-header-mini" style="margin-bottom: 16px;">
+            <div class="icon-badge-orange">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg>
+            </div>
+            <span class="card-mini-title">NutriVend</span>
+          </div>
+
+          <div class="channels-list" style="gap: 14px;">
+            <div class="channel-row">
+              <span class="channel-name">Portions</span>
+              <span class="channel-value">20g – 100g</span>
+            </div>
+            <div class="channel-row">
+              <span class="channel-name">Checkout</span>
+              <span class="channel-value">UPI &amp; Card</span>
+            </div>
+            <div class="channel-row">
+              <span class="channel-name">Status</span>
+              <span class="channel-value" style="color: #fb923c;">Shipping</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== CAPABILITY PILL STRIP ======================== -->
+  <section class="focus-strip" aria-label="BuildX Core Capabilities">
+    <div class="container">
+      <div class="logos-row">
+        <a href="#arivon" class="logo-pill">
+          <svg class="icon-sparkle" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z" />
+          </svg>
+          <span>Arivon App (4 School Apps)</span>
+        </a>
+        <a href="#arivon" class="logo-pill">
+          <svg class="icon-sparkle" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z" />
+          </svg>
+          <span>Arivon 65&quot; Smart Board</span>
+        </a>
+        <a href="#nutrivend" class="logo-pill">
+          <svg class="icon-sparkle" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z" />
+          </svg>
+          <span>NutriVend Protein Dispenser</span>
+        </a>
+        <a href="#gallery" class="logo-pill">
+          <svg class="icon-sparkle" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z" />
+          </svg>
+          <span>School Classroom Deployments</span>
+        </a>
+        <a href="#about" class="logo-pill">
+          <svg class="icon-sparkle" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z" />
+          </svg>
+          <span>Custom Hardware + Software</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== WHAT WE DO ======================== -->
+  <section class="section-about" id="about">
+    <div class="container">
+      <div class="eyebrow-container">
+        <div class="eyebrow-line left"></div>
+        <div class="eyebrow-pill">What BuildX Does</div>
+        <div class="eyebrow-line right"></div>
+      </div>
+
+      <h2 class="section-title">We build complete hardware &amp; AI systems.</h2>
+      <p class="section-subtitle">
+        BuildX bridges industrial hardware engineering with modern AI software — creating practical, ready-to-deploy
+        products that institutions and businesses can operate effortlessly from day one.
+      </p>
+
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <span class="pillar-num">01 / HARDWARE</span>
+          <h3 class="pillar-title">Purpose-Built Smart Boards &amp; Machines</h3>
+          <p class="pillar-desc">
+            From 65-inch Arivon Smart Boards for classrooms to precision automated protein dispensers, we design
+            rugged hardware built for daily real-world use.
+          </p>
+        </div>
+
+        <div class="pillar-card">
+          <span class="pillar-num">02 / SOFTWARE &amp; AI</span>
+          <h3 class="pillar-title">Arivon App &amp; Bilingual AI</h3>
+          <p class="pillar-desc">
+            Software leads every BuildX product — powered by the Arivon App's 4 role-based school apps and Gemini
+            bilingual voice AI, alongside NutriVend's touchscreen UPI checkout &amp; IoT controls.
+          </p>
+        </div>
+
+        <div class="pillar-card">
+          <span class="pillar-num">03 / DEPLOYMENT</span>
+          <h3 class="pillar-title">End-to-End Delivery &amp; Support</h3>
+          <p class="pillar-desc">
+            We handle manufacturing, installation, onboarding, and ongoing support so schools, gyms, and campuses get
+            reliable products rather than complex engineering projects.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== CURRENT PRODUCTS ======================== -->
+  <section class="section-products" id="products">
+    <div class="container">
+      <div class="eyebrow-container">
+        <div class="eyebrow-line left"></div>
+        <div class="eyebrow-pill">Current Products</div>
+        <div class="eyebrow-line right"></div>
+      </div>
+
+      <h2 class="section-title">Two flagship products. Built by BuildX.</h2>
+      <p class="section-subtitle">
+        Our active product lines serving schools, educators, students, and fitness spaces across India.
+      </p>
+
+      <div class="product-showcase-stack">
+
+        <!-- PRODUCT 1: ARIVON -->
+        <article class="product-feature-card" id="arivon">
+          <div>
+            <div class="product-brand-row">
+              <img class="product-mark" src="assets/arivon/arivon-mark.png" alt="Arivon logo">
+              <span class="product-tag arivon-tag">
+                <span class="dot-pulse"></span>
+                Live &bull; Deployed in Schools
+              </span>
+            </div>
+
+            <h3 class="product-heading">Arivon App — AI Education Platform &amp; Arivon Smart Board</h3>
+            <p class="product-desc">
+              <strong>Arivon App</strong> is our flagship 4-app AI education platform (Panel App, Teacher App, Student
+              App, and Principal App) designed to run seamlessly alongside the <strong>Arivon Smart Board</strong>
+              (65&quot; 4K UHD Interactive Board). Built for Tamil Nadu Samacheer Kalvi &amp; bilingual English + தமிழ்
+              learning, featuring Gemini Voice AI, Student Entrepreneurship, and TNEA Career Guidance.
+            </p>
+
+            <div class="specs-mini-grid">
+              <div class="spec-box">
+                <strong>4 Role-Isolated Arivon Apps</strong>
+                <span>Dedicated experiences for Smart Boards, Teachers, Students &amp; Principals</span>
+              </div>
+              <div class="spec-box">
+                <strong>Arivon 65&quot; Smart Board</strong>
+                <span>4K UHD 40-point IR touch, 4mm Mohs-7 anti-glare glass, Android 16 &amp; dual pens</span>
+              </div>
+              <div class="spec-box">
+                <strong>Gemini Bilingual Voice AI</strong>
+                <span>Instant English &amp; தமிழ் Q&amp;A, AI slides, quizzes &amp; topic mastery</span>
+              </div>
+              <div class="spec-box">
+                <strong>Smart Board Teaching Tools</strong>
+                <span>Magic Pen, OCR handwriting-to-text, 3D visuals &amp; wireless casting</span>
+              </div>
+            </div>
+
+            <div class="product-actions">
+              <a class="btn-pill-white" href="assets/arivon/Arivon_65in_Smart_Interactive_Panel_Catalogue.pdf"
+                target="_blank" rel="noopener">Smart Board Catalogue (PDF) →</a>
+              <a class="btn-pill-ghost" href="#gallery">View School Deployments</a>
+            </div>
+          </div>
+
+          <div class="product-visual-frame">
+            <img src="assets/arivon/app-panel-home.jpg" alt="Arivon App running on the Arivon Smart Board">
+            <div class="visual-caption">Arivon App Workspace • Powered on the Arivon Smart Board</div>
+          </div>
+        </article>
+
+        <!-- PRODUCT 2: NUTRIVEND -->
+        <article class="product-feature-card nutrivend-card" id="nutrivend">
+          <div>
+            <div class="product-brand-row">
+              <img class="product-mark-dark" src="nutrivend/logo-small.png" alt="NutriVend logo">
+              <span class="product-tag nutri-tag">
+                <span class="dot-pulse" style="background:#f97316; box-shadow:0 0 8px #f97316;"></span>
+                Shipping Now &bull; Automated Hardware
+              </span>
+            </div>
+
+            <h3 class="product-heading">NutriVend — Smart Protein Powder Vending Machine</h3>
+            <p class="product-desc">
+              NutriVend is India's smart, unattended protein supplement dispenser engineered for gyms, fitness studios,
+              campuses, and workplaces. Users select their blend and portion on the touchscreen, pay via contactless UPI
+              or card, and receive a fresh hygienic serving in seconds.
+            </p>
+
+            <div class="specs-mini-grid">
+              <div class="spec-box">
+                <strong>5 Precision Portions</strong>
+                <span>Choose 20g, 30g, 40g, 50g, or 100g servings directly on screen</span>
+              </div>
+              <div class="spec-box">
+                <strong>Multiple Supplement Blends</strong>
+                <span>Supports Whey Protein, Isolate, Mass Gainer &amp; custom canisters</span>
+              </div>
+              <div class="spec-box">
+                <strong>Direct UPI &amp; Card Checkout</strong>
+                <span>QR payments straight to the operator's linked payment account</span>
+              </div>
+              <div class="spec-box">
+                <strong>Compact &amp; IoT-Connected</strong>
+                <span>Hygienic dispensing footprint designed to fit any gym corner</span>
+              </div>
+            </div>
+
+            <div class="product-actions">
+              <a class="btn-pill-white" href="nutrivend/index.html">Explore NutriVend →</a>
+              <a class="btn-pill-ghost" href="contact.html">Order / Inquire</a>
+            </div>
+          </div>
+
+          <div class="product-visual-frame">
+            <img src="nutrivend/asset/Nutrivend_poster.png" alt="NutriVend smart protein powder vending machine">
+            <div class="visual-caption">NutriVend Commercial Dispenser • Touchscreen + UPI Ready</div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== DEPLOYMENT GALLERY (READY FOR REAL SCHOOL TV PHOTOS) ======================== -->
+  <section class="section-gallery" id="gallery">
+    <div class="container">
+      <div class="eyebrow-container">
+        <div class="eyebrow-line left"></div>
+        <div class="eyebrow-pill">Deployment Gallery</div>
+        <div class="eyebrow-line right"></div>
+      </div>
+
+      <h2 class="section-title">Deployed in the real world.</h2>
+      <p class="section-subtitle">
+        Photos from our Arivon Smart Interactive TV installations in schools and BuildX hardware deployments in the
+        field.
+      </p>
+
+      <div class="gallery-filters" role="tablist" aria-label="Filter deployment gallery">
+        <button type="button" class="filter-btn active" data-filter="all">All Photos</button>
+        <button type="button" class="filter-btn" data-filter="arivon">Arivon School TVs</button>
+        <button type="button" class="filter-btn" data-filter="nutrivend">NutriVend Hardware</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+
+        <!-- Slot 1: Salem District AI Smart Board Inauguration -->
+        <article class="gallery-card" data-category="arivon">
+          <div class="gallery-media" onclick="openLightbox(this)">
+            <span class="gallery-badge-overlay">Inauguration</span>
+            <img src="assets/gallery/arivon-district-inauguration.jpg"
+              alt="Salem District School Education Department AI Smart Board inauguration with BuildX and Arivon"
+              data-fallback-label="Salem District Inauguration"
+              data-fallback-path="assets/gallery/arivon-district-inauguration.jpg"
+              onerror="handleGalleryFallback(this)">
+          </div>
+          <div class="gallery-body">
+            <div>
+              <h3 class="gallery-title">Salem District AI Smart Board Inauguration</h3>
+              <p class="gallery-caption">School Education Department officials, educators, and the BuildX team on stage
+                launching the AI Smart Board rollout in Salem.</p>
+            </div>
+            <div class="gallery-meta">
+              <span>School Education Dept.</span>
+              <span>Salem District</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slot 2: Official Stage Handover Ceremony -->
+        <article class="gallery-card" data-category="arivon">
+          <div class="gallery-media" onclick="openLightbox(this)">
+            <span class="gallery-badge-overlay">Handover Ceremony</span>
+            <img src="assets/gallery/arivon-launch-handover.jpg"
+              alt="Official Arivon and BuildX AI Smart Board presentation and handover ceremony on stage"
+              data-fallback-label="Official Launch Handover"
+              data-fallback-path="assets/gallery/arivon-launch-handover.jpg" onerror="handleGalleryFallback(this)">
+          </div>
+          <div class="gallery-body">
+            <div>
+              <h3 class="gallery-title">Official Arivon &amp; BuildX Launch Handover</h3>
+              <p class="gallery-caption">Formal presentation of the Arivon Smart Interactive Panel program to school
+                leadership and district dignitaries.</p>
+            </div>
+            <div class="gallery-meta">
+              <span>Launch Event</span>
+              <span>Arivon &times; BuildX</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slot 3: Live Multi-Touch & Whiteboard Demonstration -->
+        <article class="gallery-card" data-category="arivon">
+          <div class="gallery-media" onclick="openLightbox(this)">
+            <span class="gallery-badge-overlay">Live Demo</span>
+            <img src="assets/gallery/arivon-live-touch-demo.jpg"
+              alt="BuildX engineer demonstrating the 65-inch Arivon Smart Interactive Panel touch whiteboard"
+              data-fallback-label="Live Interactive Touch Demo"
+              data-fallback-path="assets/gallery/arivon-live-touch-demo.jpg" onerror="handleGalleryFallback(this)">
+          </div>
+          <div class="gallery-body">
+            <div>
+              <h3 class="gallery-title">Live Interactive Whiteboard Demonstration</h3>
+              <p class="gallery-caption">Hands-on showcase of the 65&quot; 4K UHD Arivon panel's responsive touch canvas
+                and classroom teaching tools for officials.</p>
+            </div>
+            <div class="gallery-meta">
+              <span>65&quot; 4K Interactive TV</span>
+              <span>40-Point Touch</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slot 4: Classroom Installation with Students -->
+        <article class="gallery-card" data-category="arivon">
+          <div class="gallery-media" onclick="openLightbox(this)">
+            <span class="gallery-badge-overlay">Classroom Install</span>
+            <img src="assets/gallery/arivon-school-classroom-students.jpg"
+              alt="Students in front of the wall-mounted Arivon AI Smart Interactive Panel in Salem school classroom"
+              data-fallback-label="Classroom Installation"
+              data-fallback-path="assets/gallery/arivon-school-classroom-students.jpg"
+              onerror="handleGalleryFallback(this)">
+          </div>
+          <div class="gallery-body">
+            <div>
+              <h3 class="gallery-title">Classroom Smart TV Installation — Salem</h3>
+              <p class="gallery-caption">Students standing beside the wall-mounted 65&quot; Arivon Smart Panel running
+                the bilingual classroom AI launcher.</p>
+            </div>
+            <div class="gallery-meta">
+              <span>Agraharam, Salem</span>
+              <span>Dec 2026</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slot 5: Faculty & Students Classroom Commissioning -->
+        <article class="gallery-card" data-category="arivon">
+          <div class="gallery-media" onclick="openLightbox(this)">
+            <span class="gallery-badge-overlay">Commissioned</span>
+            <img src="assets/gallery/arivon-school-faculty-students.jpg"
+              alt="School teachers and students beside the installed Arivon and BuildX Smart Panel in classroom"
+              data-fallback-label="Faculty &amp; Students Commissioning"
+              data-fallback-path="assets/gallery/arivon-school-faculty-students.jpg"
+              onerror="handleGalleryFallback(this)">
+          </div>
+          <div class="gallery-body">
+            <div>
+              <h3 class="gallery-title">Faculty &amp; Students Classroom Commissioning</h3>
+              <p class="gallery-caption">Teachers and SSLC students with the fully commissioned Arivon &amp; BuildX
+                Smart Panel inside the school classroom.</p>
+            </div>
+            <div class="gallery-meta">
+              <span>Salem, Tamil Nadu</span>
+              <span>Live in Class</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slot 6: NutriVend Hardware Dual-Angle Studio Showcase -->
+        <article class="gallery-card" data-category="nutrivend">
+          <div class="gallery-media" onclick="openLightbox(this)">
+            <span class="gallery-badge-overlay nutri">NutriVend Hardware</span>
+            <img src="assets/gallery/nutrivend-product-studio.png"
+              alt="NutriVend automated protein vending machine front and three-quarter studio views with kiosk touchscreen UI"
+              style="object-position: center center;">
+          </div>
+          <div class="gallery-body">
+            <div>
+              <h3 class="gallery-title">NutriVend Automated Protein Dispenser</h3>
+              <p class="gallery-caption">Front &amp; angled hardware studio showcase featuring the interactive NutriVend
+                Kiosk UI, precision dosing, and contactless UPI payments.</p>
+            </div>
+            <div class="gallery-meta">
+              <span>NutriVend Unit</span>
+              <span>Kiosk UI &bull; UPI</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== HOW BUILDX WORKS ======================== -->
+  <section class="section-steps">
+    <div class="container">
+      <div class="eyebrow-container">
+        <div class="eyebrow-line left"></div>
+        <div class="eyebrow-pill">How Working With BuildX Works</div>
+        <div class="eyebrow-line right"></div>
+      </div>
+
+      <h2 class="section-title">From consultation to live operation.</h2>
+
+      <ol class="steps-grid">
+        <li class="step-card">
+          <span class="step-badge">01</span>
+          <div>
+            <h3 class="step-title">Choose Your Product</h3>
+            <p class="step-desc">Select the Arivon 65&quot; Smart Panel &amp; AI suite for your school, or a NutriVend
+              unit for your gym or campus.</p>
+          </div>
+        </li>
+        <li class="step-card">
+          <span class="step-badge">02</span>
+          <div>
+            <h3 class="step-title">Configure &amp; Manufacture</h3>
+            <p class="step-desc">We prepare, preload, and test your hardware and software stack in-house before
+              dispatch.</p>
+          </div>
+        </li>
+        <li class="step-card">
+          <span class="step-badge">03</span>
+          <div>
+            <h3 class="step-title">On-Site Installation</h3>
+            <p class="step-desc">Our team handles mounting, power, network setup, and direct payment or school portal
+              onboarding.</p>
+          </div>
+        </li>
+        <li class="step-card">
+          <span class="step-badge">04</span>
+          <div>
+            <h3 class="step-title">Operate With Confidence</h3>
+            <p class="step-desc">Run your classrooms or vending business smoothly with ongoing software updates and
+              BuildX support.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ======================== CLOSING CTA ======================== -->
+  <section class="section-cta">
+    <div class="container">
+      <div class="cta-box">
+        <div class="eyebrow-container" style="margin-bottom:18px;">
+          <div class="eyebrow-line left"></div>
+          <div class="eyebrow-pill">Get Started</div>
+          <div class="eyebrow-line right"></div>
+        </div>
+        <h2>Bring Arivon or NutriVend to your space.</h2>
+        <p>Whether you are upgrading classrooms with 65&quot; AI Smart TVs or launching unattended protein vending, talk
+          directly with the BuildX engineering team.</p>
+        <div class="pill-row" style="margin-top:0;">
+          <a class="btn-pill-white" href="contact.html">Contact BuildX →</a>
+          <a class="btn-pill-ghost" href="assets/arivon/Arivon_65in_Smart_Interactive_Panel_Catalogue.pdf"
+            target="_blank" rel="noopener">Arivon Catalogue (PDF)</a>
+          <a class="btn-pill-ghost" href="nutrivend/index.html">NutriVend Specs</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="assets/logo.png" alt="BuildX">
+          <div class="footer-tagline">Innovate &bull; Automate &bull; Elevate</div>
+        </div>
+        <div class="footer-links">
+          <a class="footer-link" href="#arivon">Arivon</a>
+          <a class="footer-link" href="nutrivend/index.html">NutriVend</a>
+          <a class="footer-link" href="#gallery">Gallery</a>
+          <a class="footer-link" href="contact.html">Contact</a>
+          <a class="footer-link" href="terms.html">Terms</a>
+          <a class="footer-link" href="privacy.html">Privacy</a>
+          <a class="footer-link" href="refund.html">Refund Policy</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 BUILDX PVT LTD &bull; SALEM, INDIA</span>
+        <a href="mailto:buildxorg@gmail.com" style="color:#94a3b8;">buildxorg@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================== LIGHTBOX MODAL ======================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo preview">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+      <img class="lightbox-img" id="lightboxImg" src="" alt="">
+      <div class="lightbox-bar">
+        <div>
+          <div class="lightbox-title" id="lightboxTitle"></div>
+          <div class="lightbox-sub" id="lightboxSub"></div>
+        </div>
       </div>
     </div>
   </div>
-</section>
 
-<section class="section band">
-  <div class="wrap reveal">
-    <div class="eyebrow">How buying from BuildX works</div>
-    <h2>Four steps from order to operating.</h2>
-    <ol class="steps">
-      <li><span class="step-num">01</span><div><h3>Order the machine</h3><p class="lede" style="font-size:15px; margin-top:8px;">Choose a unit, we manufacture and ship it to your location.</p></div></li>
-      <li><span class="step-num">02</span><div><h3>Install it on-site</h3><p class="lede" style="font-size:15px; margin-top:8px;">Set it up in your gym, office, or storefront. We guide you through power and refill setup.</p></div></li>
-      <li><span class="step-num">03</span><div><h3>Connect your payments</h3><p class="lede" style="font-size:15px; margin-top:8px;">Link your own payment account to the machine's display so you collect every payment directly.</p></div></li>
-      <li><span class="step-num">04</span><div><h3>Run the business</h3><p class="lede" style="font-size:15px; margin-top:8px;">Restock, monitor, and grow. The machine is yours to operate.</p></div></li>
-    </ol>
-  </div>
-</section>
+  <!-- ======================== INTERACTIVE SCRIPTS ======================== -->
+  <script>
+    // Mobile navigation drawer
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const navMenu = document.getElementById('navMenu');
+    if (mobileBtn && navMenu) {
+      mobileBtn.addEventListener('click', () => {
+        const isFlex = navMenu.style.display === 'flex';
+        navMenu.style.display = isFlex ? 'none' : 'flex';
+        mobileBtn.setAttribute('aria-expanded', String(!isFlex));
+        if (!isFlex) {
+          navMenu.style.flexDirection = 'column';
+          navMenu.style.position = 'absolute';
+          navMenu.style.top = '76px';
+          navMenu.style.left = '0';
+          navMenu.style.right = '0';
+          navMenu.style.background = 'rgba(0, 0, 0, 0.96)';
+          navMenu.style.padding = '20px 24px';
+          navMenu.style.borderBottom = '1px solid rgba(255, 255, 255, 0.1)';
+          navMenu.style.boxShadow = '0 20px 40px rgba(0,0,0,0.85)';
+        }
+      });
+      navMenu.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+          if (window.innerWidth <= 840) {
+            navMenu.style.display = 'none';
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+    }
 
-<footer class="site-footer">
-  <div class="wrap">
-    <span class="mono">© 2026 BUILDX</span>
-    <div class="footer-links">
-      <a href="contact.html">Contact</a>
-      <a href="terms.html">Terms</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="refund.html">Refund Policy</a>
-      <a href="mailto:hello@buildx.in">hello@buildx.in</a>
-    </div>
-  </div>
-</footer>
+    // Hero equalizer bar animation
+    const bars = document.querySelectorAll('.bar');
+    if (bars.length > 0) {
+      setInterval(() => {
+        const randomIndex = Math.floor(Math.random() * bars.length);
+        const randomHeight = Math.floor(Math.random() * 55) + 40;
+        bars[randomIndex].style.height = randomHeight + '%';
+      }, 180);
+    }
 
-<script src="assets/site.js"></script>
+    // Gallery category filter tabs
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const galleryCards = document.querySelectorAll('.gallery-card');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+        galleryCards.forEach(card => {
+          const cat = card.getAttribute('data-category');
+          if (filter === 'all' || cat === filter) {
+            card.classList.remove('hidden-card');
+          } else {
+            card.classList.add('hidden-card');
+          }
+        });
+      });
+    });
+
+    // Clean placeholder fallback when real deployment photo isn't dropped in yet
+    function handleGalleryFallback(img) {
+      const label = img.getAttribute('data-fallback-label') || 'Deployment Photo';
+      const path = img.getAttribute('data-fallback-path') || '';
+      const placeholder = document.createElement('div');
+      placeholder.className = 'photo-slot-placeholder';
+      placeholder.innerHTML =
+        '<div class="photo-slot-icon">' +
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
+        '<rect x="3" y="5" width="18" height="14" rx="2"/>' +
+        '<circle cx="8.5" cy="10.5" r="1.5"/>' +
+        '<path d="M21 15l-5-5L5 19"/>' +
+        '</svg>' +
+        '</div>' +
+        '<div class="photo-slot-label">' + label + '</div>' +
+        '<div class="photo-slot-path">' + path + '</div>';
+      img.replaceWith(placeholder);
+    }
+
+    // Lightbox modal for real uploaded gallery photos
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxSub = document.getElementById('lightboxSub');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    function openLightbox(mediaEl) {
+      const img = mediaEl.querySelector('img');
+      if (!img) return; // Placeholder slot — nothing to enlarge yet
+      const card = mediaEl.closest('.gallery-card');
+      const title = card ? card.querySelector('.gallery-title').textContent : '';
+      const caption = card ? card.querySelector('.gallery-caption').textContent : '';
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightboxTitle.textContent = title;
+      lightboxSub.textContent = caption;
+      lightbox.classList.add('open');
+    }
+
+    if (lightboxClose && lightbox) {
+      lightboxClose.addEventListener('click', () => lightbox.classList.remove('open'));
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) lightbox.classList.remove('open');
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') lightbox.classList.remove('open');
+      });
+    }
+  </script>
 </body>
+
 </html>
