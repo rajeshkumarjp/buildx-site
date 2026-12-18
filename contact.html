@@ -42,6 +42,7 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: hidden;
       background: var(--bg);
       color: var(--text-primary);
       font-family: var(--font-main);
@@ -112,8 +113,8 @@
     .brand img {
       height: 34px;
       width: auto;
+      max-width: 170px;
       object-fit: contain;
-      filter: drop-shadow(0 2px 12px rgba(37, 99, 235, 0.35));
     }
 
     .nav-menu {
@@ -301,6 +302,7 @@
       position: relative;
       padding: 78px 0 56px;
       text-align: center;
+      overflow-x: hidden;
     }
 
     .hero-glow-layer {
@@ -308,7 +310,7 @@
       top: 40px;
       left: 50%;
       transform: translateX(-50%);
-      width: 820px;
+      width: min(820px, 100vw);
       height: 380px;
       background: radial-gradient(ellipse 60% 50% at 50% 50%, #1754ff 0%, #0637b8 42%, #011452 72%, transparent 100%);
       opacity: 0.85;
@@ -748,12 +750,65 @@
         display: none;
       }
 
+      .nav-menu.open {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: rgba(0, 0, 0, 0.96);
+        backdrop-filter: blur(18px);
+        padding: 18px 20px 22px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.85);
+        z-index: 99;
+      }
+
+      .nav-menu.open .nav-item {
+        width: 100%;
+        padding: 10px 14px;
+      }
+
       .mobile-menu-btn {
         display: inline-flex;
       }
     }
 
     @media (max-width: 600px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .hero-section {
+        padding: 52px 0 40px;
+      }
+
+      .eyebrow-line {
+        width: 28px;
+      }
+
+      .pill-row {
+        gap: 8px;
+      }
+
+      .pill-row a {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .channel-actions {
+        flex-direction: column;
+      }
+
+      .channel-actions a,
+      .channel-actions button {
+        width: 100%;
+        justify-content: center;
+      }
+
       .team-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -763,13 +818,17 @@
       }
 
       .composer-card {
-        padding: 24px 20px;
+        padding: 22px 18px;
       }
     }
 
     @media (max-width: 540px) {
+      .brand img {
+        height: 27px;
+      }
+
       .hero-title {
-        font-size: 34px;
+        font-size: 32px;
       }
 
       .footer-top,
@@ -792,7 +851,7 @@
       <nav class="nav-menu" id="navMenu">
         <a href="index.html#about" class="nav-item">What We Do</a>
         <a href="index.html#products" class="nav-item">Products</a>
-        <a href="index.html#arivon" class="nav-item">Arivon</a>
+        <a href="Arivon/index.html" class="nav-item">Arivon</a>
         <a href="index.html#nutrivend" class="nav-item">NutriVend</a>
         <a href="index.html#gallery" class="nav-item">Gallery</a>
         <a href="contact.html" class="nav-item active">Contact</a>
@@ -847,6 +906,7 @@
             </div>
             <div class="channel-actions">
               <button type="button" class="btn-pill-white" onclick="presetTopic('Arivon 65-inch Smart Panel Demo & Quote')">Request Arivon Demo</button>
+              <a class="btn-pill-ghost" href="Arivon/index.html">Open Arivon Site</a>
               <a class="btn-pill-ghost" href="assets/arivon/Arivon_65in_Smart_Interactive_Panel_Catalogue.pdf" target="_blank" rel="noopener">Panel Catalogue (PDF)</a>
             </div>
           </div>
@@ -1037,7 +1097,7 @@
           <div class="footer-tagline">Innovate &bull; Automate &bull; Elevate</div>
         </div>
         <div class="footer-links">
-          <a class="footer-link" href="index.html#arivon">Arivon</a>
+          <a class="footer-link" href="Arivon/index.html">Arivon</a>
           <a class="footer-link" href="nutrivend/index.html">NutriVend</a>
           <a class="footer-link" href="index.html#gallery">Gallery</a>
           <a class="footer-link" href="contact.html">Contact</a>
@@ -1059,25 +1119,13 @@
     const navMenu = document.getElementById('navMenu');
     if (mobileBtn && navMenu) {
       mobileBtn.addEventListener('click', () => {
-        const isFlex = navMenu.style.display === 'flex';
-        navMenu.style.display = isFlex ? 'none' : 'flex';
-        mobileBtn.setAttribute('aria-expanded', String(!isFlex));
-        if (!isFlex) {
-          navMenu.style.flexDirection = 'column';
-          navMenu.style.position = 'absolute';
-          navMenu.style.top = '76px';
-          navMenu.style.left = '0';
-          navMenu.style.right = '0';
-          navMenu.style.background = 'rgba(0, 0, 0, 0.96)';
-          navMenu.style.padding = '20px 24px';
-          navMenu.style.borderBottom = '1px solid rgba(255, 255, 255, 0.1)';
-          navMenu.style.boxShadow = '0 20px 40px rgba(0,0,0,0.85)';
-        }
+        const isOpen = navMenu.classList.toggle('open');
+        mobileBtn.setAttribute('aria-expanded', String(isOpen));
       });
       navMenu.querySelectorAll('a').forEach(a => {
         a.addEventListener('click', () => {
           if (window.innerWidth <= 840) {
-            navMenu.style.display = 'none';
+            navMenu.classList.remove('open');
             mobileBtn.setAttribute('aria-expanded', 'false');
           }
         });

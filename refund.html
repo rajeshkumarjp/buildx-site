@@ -40,6 +40,7 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: hidden;
       background: var(--bg);
       color: var(--text-primary);
       font-family: var(--font-main);
@@ -110,7 +111,8 @@
     .brand img {
       height: 30px;
       width: auto;
-      filter: drop-shadow(0 2px 8px rgba(37, 99, 235, 0.3));
+      max-width: 170px;
+      object-fit: contain;
     }
 
     .nav-menu {
@@ -205,6 +207,7 @@
     .section-legal {
       position: relative;
       padding: 70px 0 110px;
+      overflow-x: hidden;
     }
 
     .hero-glow-layer {
@@ -212,7 +215,7 @@
       top: 20px;
       left: 50%;
       transform: translateX(-50%);
-      width: 700px;
+      width: min(700px, 100vw);
       height: 350px;
       background: radial-gradient(ellipse 60% 50% at 50% 50%, #1754ff 0%, #0637b8 42%, #011452 72%, transparent 100%);
       opacity: 0.7;
@@ -339,23 +342,70 @@
         display: none;
       }
 
+      .nav-menu.open {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: rgba(0, 0, 0, 0.96);
+        backdrop-filter: blur(18px);
+        padding: 18px 20px 22px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.85);
+        z-index: 99;
+      }
+
+      .nav-menu.open .nav-item {
+        width: 100%;
+        padding: 10px 14px;
+      }
+
       .mobile-menu-btn {
         display: inline-flex;
       }
 
       .legal-card {
-        padding: 32px 24px;
+        padding: 30px 22px;
       }
     }
 
     @media (max-width: 540px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .brand img {
+        height: 27px;
+      }
+
+      .section-legal {
+        padding: 48px 0 76px;
+      }
+
+      .eyebrow-line {
+        width: 28px;
+      }
+
       .legal-title {
         font-size: 30px;
+      }
+
+      .legal-card {
+        padding: 24px 18px;
+        border-radius: 18px;
       }
 
       .footer-inner {
         flex-direction: column;
         align-items: flex-start;
+      }
+
+      .footer-links {
+        gap: 14px 20px;
       }
     }
   </style>
@@ -372,7 +422,7 @@
       <nav class="nav-menu" id="navMenu">
         <a href="index.html#about" class="nav-item">What We Do</a>
         <a href="index.html#products" class="nav-item">Products</a>
-        <a href="index.html#arivon" class="nav-item">Arivon</a>
+        <a href="Arivon/index.html" class="nav-item">Arivon</a>
         <a href="index.html#nutrivend" class="nav-item">NutriVend</a>
         <a href="index.html#gallery" class="nav-item">Gallery</a>
         <a href="contact.html" class="nav-item">Contact</a>
@@ -429,6 +479,7 @@
     <div class="container footer-inner">
       <span class="footer-mono">© 2026 BUILDX</span>
       <div class="footer-links">
+        <a class="footer-link" href="Arivon/index.html">Arivon</a>
         <a class="footer-link" href="contact.html">Contact</a>
         <a class="footer-link" href="terms.html">Terms</a>
         <a class="footer-link" href="privacy.html">Privacy</a>
@@ -444,25 +495,13 @@
     const navMenu = document.getElementById('navMenu');
     if (mobileBtn && navMenu) {
       mobileBtn.addEventListener('click', () => {
-        const isFlex = navMenu.style.display === 'flex';
-        navMenu.style.display = isFlex ? 'none' : 'flex';
-        mobileBtn.setAttribute('aria-expanded', String(!isFlex));
-        if (!isFlex) {
-          navMenu.style.flexDirection = 'column';
-          navMenu.style.position = 'absolute';
-          navMenu.style.top = '72px';
-          navMenu.style.left = '0';
-          navMenu.style.right = '0';
-          navMenu.style.background = 'rgba(0, 0, 0, 0.96)';
-          navMenu.style.padding = '20px 24px';
-          navMenu.style.borderBottom = '1px solid rgba(255, 255, 255, 0.1)';
-          navMenu.style.boxShadow = '0 20px 40px rgba(0,0,0,0.8)';
-        }
+        const isOpen = navMenu.classList.toggle('open');
+        mobileBtn.setAttribute('aria-expanded', String(isOpen));
       });
       navMenu.querySelectorAll('a').forEach(a => {
         a.addEventListener('click', () => {
           if (window.innerWidth <= 820) {
-            navMenu.style.display = 'none';
+            navMenu.classList.remove('open');
             mobileBtn.setAttribute('aria-expanded', 'false');
           }
         });

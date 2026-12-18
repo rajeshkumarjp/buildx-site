@@ -48,6 +48,7 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: hidden;
       background: var(--bg);
       color: var(--text-primary);
       font-family: var(--font-main);
@@ -118,8 +119,8 @@
     .brand img {
       height: 34px;
       width: auto;
+      max-width: 170px;
       object-fit: contain;
-      filter: drop-shadow(0 2px 12px rgba(37, 99, 235, 0.35));
     }
 
     .nav-menu {
@@ -364,7 +365,7 @@
       position: relative;
       padding: 78px 0 64px;
       text-align: center;
-      overflow: visible;
+      overflow-x: hidden;
     }
 
     .hero-glow-layer {
@@ -372,7 +373,7 @@
       top: 250px;
       left: 50%;
       transform: translateX(-50%);
-      width: 920px;
+      width: min(920px, 100vw);
       height: 520px;
       background: radial-gradient(ellipse 60% 50% at 50% 50%, #1754ff 0%, #0637b8 42%, #011452 72%, transparent 100%);
       opacity: 0.92;
@@ -386,7 +387,7 @@
       top: 310px;
       left: 50%;
       transform: translateX(-50%);
-      width: 1140px;
+      width: min(1140px, 100vw);
       height: 600px;
       background: radial-gradient(ellipse 65% 50% at 50% 50%, rgba(30, 92, 255, 0.28) 0%, rgba(2, 20, 70, 0.1) 60%, transparent 100%);
       filter: blur(95px);
@@ -1427,7 +1428,32 @@
 
     @media (max-width: 840px) {
 
-      .nav-menu,
+      .nav-menu {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: rgba(0, 0, 0, 0.96);
+        backdrop-filter: blur(18px);
+        padding: 16px 24px 22px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.85);
+        z-index: 99;
+      }
+
+      .nav-menu.open {
+        display: flex;
+      }
+
+      .nav-menu .nav-item {
+        padding: 11px 14px;
+        border-radius: 12px;
+      }
+
       .btn-nav-cta {
         display: none;
       }
@@ -1438,24 +1464,25 @@
 
       .cards-stage {
         flex-direction: column;
-        gap: 18px;
+        gap: 16px;
         align-items: center;
+        margin: 44px auto 12px;
       }
 
       .card-left,
       .card-center,
       .card-right {
         width: 100%;
-        max-width: 345px;
+        max-width: 360px;
         margin: 0 !important;
-        padding: 24px !important;
+        padding: 22px !important;
         transform: none !important;
       }
 
       .hero-glow-layer {
         width: 100%;
         height: 400px;
-        top: 240px;
+        top: 220px;
       }
 
       .steps-grid {
@@ -1464,6 +1491,62 @@
     }
 
     @media (max-width: 620px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .nav-wrapper {
+        height: 64px;
+        gap: 12px;
+      }
+
+      .nav-menu {
+        top: 64px;
+        padding: 14px 16px 20px;
+      }
+
+      .brand img {
+        height: 27px;
+      }
+
+      .hero-section {
+        padding: 48px 0 42px;
+      }
+
+      .eyebrow-container {
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .eyebrow-line {
+        flex: 1;
+        max-width: 48px;
+        min-width: 10px;
+      }
+
+      .eyebrow-pill {
+        font-size: 11.5px;
+        padding: 5px 12px;
+      }
+
+      .focus-strip {
+        padding: 34px 0 48px;
+      }
+
+      .section-about,
+      .section-products,
+      .section-gallery,
+      .section-steps {
+        padding: 56px 0;
+      }
+
+      .section-cta {
+        padding: 48px 0 64px;
+      }
+
+      .section-subtitle {
+        margin-bottom: 34px;
+      }
 
       .pillars-grid,
       .gallery-grid,
@@ -1472,11 +1555,49 @@
       }
 
       .product-feature-card {
-        padding: 24px 20px;
+        padding: 22px 18px;
+        gap: 24px;
+        border-radius: 20px;
+      }
+
+      .step-card {
+        padding: 22px 18px;
+        gap: 14px;
+      }
+
+      .cta-box {
+        padding: 36px 20px;
+        border-radius: 20px;
       }
 
       .hero-title {
-        font-size: 34px;
+        font-size: 32px;
+      }
+
+      .pill-row {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .pill-row > a {
+        width: 100%;
+        max-width: 320px;
+      }
+
+      .product-actions {
+        flex-direction: column;
+      }
+
+      .product-actions > a {
+        width: 100%;
+      }
+
+      .lightbox {
+        padding: 12px;
+      }
+
+      .lightbox-bar {
+        padding: 12px 16px;
       }
 
       .footer-top,
@@ -1500,7 +1621,7 @@
       <nav class="nav-menu" id="navMenu">
         <a href="#about" class="nav-item">What We Do</a>
         <a href="#products" class="nav-item">Products</a>
-        <a href="#arivon" class="nav-item">Arivon</a>
+        <a href="Arivon/index.html" class="nav-item">Arivon</a>
         <a href="#nutrivend" class="nav-item">NutriVend</a>
         <a href="#gallery" class="nav-item">Gallery</a>
         <a href="contact.html" class="nav-item">Contact</a>
@@ -1540,7 +1661,7 @@
       </p>
 
       <div class="pill-row">
-        <a class="btn-pill-white" href="#arivon">Explore Arivon App →</a>
+        <a class="btn-pill-white" href="Arivon/index.html">Explore Arivon App →</a>
         <a class="btn-pill-blue" href="#nutrivend">Explore NutriVend →</a>
         <a class="btn-pill-ghost" href="#gallery">Deployment Gallery</a>
       </div>
@@ -1549,7 +1670,7 @@
       <div class="cards-stage">
 
         <!-- Left Card: Arivon App (Compact, Reference Style) -->
-        <div class="glass-card card-left">
+        <a href="Arivon/index.html" class="glass-card card-left" aria-label="Open Arivon Platform">
           <div class="card-header-mini" style="margin-bottom: 14px;">
             <div class="icon-badge-blue">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
@@ -1567,7 +1688,7 @@
             <span class="dot-pulse"></span>
             <span>Live in Schools</span>
           </span>
-        </div>
+        </a>
 
         <!-- Center Card: BuildX Current Status (Reference Style) -->
         <div class="glass-card card-center">
@@ -1694,13 +1815,13 @@
   <section class="focus-strip" aria-label="BuildX Core Capabilities">
     <div class="container">
       <div class="logos-row">
-        <a href="#arivon" class="logo-pill">
+        <a href="Arivon/index.html" class="logo-pill">
           <svg class="icon-sparkle" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z" />
           </svg>
           <span>Arivon App (4 School Apps)</span>
         </a>
-        <a href="#arivon" class="logo-pill">
+        <a href="Arivon/index.html#panel-features" class="logo-pill">
           <svg class="icon-sparkle" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z" />
           </svg>
@@ -1829,9 +1950,10 @@
             </div>
 
             <div class="product-actions">
-              <a class="btn-pill-white" href="assets/arivon/Arivon_65in_Smart_Interactive_Panel_Catalogue.pdf"
-                target="_blank" rel="noopener">Smart Board Catalogue (PDF) →</a>
-              <a class="btn-pill-ghost" href="#gallery">View School Deployments</a>
+              <a class="btn-pill-white" href="Arivon/index.html">Explore Arivon App →</a>
+              <a class="btn-pill-ghost" href="assets/arivon/Arivon_65in_Smart_Interactive_Panel_Catalogue.pdf"
+                target="_blank" rel="noopener">Smart Board Catalogue (PDF)</a>
+              <a class="btn-pill-ghost" href="#gallery">School Deployments</a>
             </div>
           </div>
 
@@ -2117,8 +2239,7 @@
           directly with the BuildX engineering team.</p>
         <div class="pill-row" style="margin-top:0;">
           <a class="btn-pill-white" href="contact.html">Contact BuildX →</a>
-          <a class="btn-pill-ghost" href="assets/arivon/Arivon_65in_Smart_Interactive_Panel_Catalogue.pdf"
-            target="_blank" rel="noopener">Arivon Catalogue (PDF)</a>
+          <a class="btn-pill-ghost" href="Arivon/index.html">Explore Arivon</a>
           <a class="btn-pill-ghost" href="nutrivend/index.html">NutriVend Specs</a>
         </div>
       </div>
@@ -2134,7 +2255,7 @@
           <div class="footer-tagline">Innovate &bull; Automate &bull; Elevate</div>
         </div>
         <div class="footer-links">
-          <a class="footer-link" href="#arivon">Arivon</a>
+          <a class="footer-link" href="Arivon/index.html">Arivon</a>
           <a class="footer-link" href="nutrivend/index.html">NutriVend</a>
           <a class="footer-link" href="#gallery">Gallery</a>
           <a class="footer-link" href="contact.html">Contact</a>
@@ -2171,27 +2292,13 @@
     const navMenu = document.getElementById('navMenu');
     if (mobileBtn && navMenu) {
       mobileBtn.addEventListener('click', () => {
-        const isFlex = navMenu.style.display === 'flex';
-        navMenu.style.display = isFlex ? 'none' : 'flex';
-        mobileBtn.setAttribute('aria-expanded', String(!isFlex));
-        if (!isFlex) {
-          navMenu.style.flexDirection = 'column';
-          navMenu.style.position = 'absolute';
-          navMenu.style.top = '76px';
-          navMenu.style.left = '0';
-          navMenu.style.right = '0';
-          navMenu.style.background = 'rgba(0, 0, 0, 0.96)';
-          navMenu.style.padding = '20px 24px';
-          navMenu.style.borderBottom = '1px solid rgba(255, 255, 255, 0.1)';
-          navMenu.style.boxShadow = '0 20px 40px rgba(0,0,0,0.85)';
-        }
+        const isOpen = navMenu.classList.toggle('open');
+        mobileBtn.setAttribute('aria-expanded', String(isOpen));
       });
       navMenu.querySelectorAll('a').forEach(a => {
         a.addEventListener('click', () => {
-          if (window.innerWidth <= 840) {
-            navMenu.style.display = 'none';
-            mobileBtn.setAttribute('aria-expanded', 'false');
-          }
+          navMenu.classList.remove('open');
+          mobileBtn.setAttribute('aria-expanded', 'false');
         });
       });
     }
