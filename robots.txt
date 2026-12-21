@@ -13,3 +13,5 @@ Allow: /
 
 User-agent: PerplexityBot
 Allow: /
+
+Sitemap: https://buildx.org.in/sitemap.xml
