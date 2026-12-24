@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://buildx.org.in" />
   <title>BuildX — Innovate • Automate • Elevate | Arivon &amp; NutriVend</title>
   <meta name="description"
-    content="BuildX engineers intelligent hardware and AI platforms: Arivon 65-inch Smart Interactive Panels & AI Education Suite for schools, and NutriVend smart protein vending machines.">
+    content="BuildX engineers intelligent hardware and AI platforms: Arivon Smart Interactive Panels & AI Education Suite for schools, and NutriVend smart protein vending machines.">
   <link rel="icon" href="assets/logo-square-small.png" type="image/png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1622,7 +1622,7 @@
       <nav class="nav-menu" id="navMenu">
         <a href="#about" class="nav-item">What We Do</a>
         <a href="#products" class="nav-item">Products</a>
-        <a href="Arivon/index.html" class="nav-item">Arivon</a>
+        <a href="#arivon" class="nav-item">Arivon</a>
         <a href="#nutrivend" class="nav-item">NutriVend</a>
         <a href="#gallery" class="nav-item">Gallery</a>
         <a href="contact.html" class="nav-item">Contact</a>
@@ -1649,7 +1649,7 @@
     <div class="container">
       <div class="eyebrow-container">
         <div class="eyebrow-line left"></div>
-        <div class="eyebrow-pill">BuildX &bull; Hardware &amp; AI Engineering</div>
+        <div class="eyebrow-pill">BuildX Groups Private Limited</div>
         <div class="eyebrow-line right"></div>
       </div>
 
@@ -1663,7 +1663,7 @@
 
       <div class="pill-row">
         <a class="btn-pill-white" href="Arivon/index.html">Explore Arivon App →</a>
-        <a class="btn-pill-blue" href="#nutrivend">Explore NutriVend →</a>
+        <a class="btn-pill-blue" href="nutrivend/index.html">Explore NutriVend →</a>
         <a class="btn-pill-ghost" href="#gallery">Deployment Gallery</a>
       </div>
 
@@ -1781,32 +1781,34 @@
         </div>
 
         <!-- Right Card: NutriVend (Compact, Reference Style) -->
-        <div class="glass-card card-right">
-          <div class="card-header-mini" style="margin-bottom: 16px;">
-            <div class="icon-badge-orange">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
-              </svg>
+        <a href="nutrivend/index.html" class="glass-card card-left" aria-label="Open Arivon Platform"></a>
+          <div class="glass-card card-right">
+            <div class="card-header-mini" style="margin-bottom: 16px;">
+              <div class="icon-badge-orange">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                </svg>
+              </div>
+              <span class="card-mini-title">NutriVend</span>
             </div>
-            <span class="card-mini-title">NutriVend</span>
-          </div>
 
-          <div class="channels-list" style="gap: 14px;">
-            <div class="channel-row">
-              <span class="channel-name">Portions</span>
-              <span class="channel-value">20g – 100g</span>
-            </div>
-            <div class="channel-row">
-              <span class="channel-name">Checkout</span>
-              <span class="channel-value">UPI &amp; Card</span>
-            </div>
-            <div class="channel-row">
-              <span class="channel-name">Status</span>
-              <span class="channel-value" style="color: #fb923c;">Shipping</span>
+            <div class="channels-list" style="gap: 14px;">
+              <div class="channel-row">
+                <span class="channel-name">Portions</span>
+                <span class="channel-value">20g – 100g</span>
+              </div>
+              <div class="channel-row">
+                <span class="channel-name">Checkout</span>
+                <span class="channel-value">UPI &amp; Card</span>
+              </div>
+              <div class="channel-row">
+                <span class="channel-name">Status</span>
+                <span class="channel-value" style="color: #fb923c;">Shipping</span>
+              </div>
             </div>
           </div>
-        </div>
+        </a>
 
       </div>
     </div>
@@ -1846,6 +1848,165 @@
           </svg>
           <span>Custom Hardware + Software</span>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== DEPLOYMENT GALLERY (READY FOR REAL SCHOOL TV PHOTOS) ======================== -->
+  <section class="section-gallery" id="gallery">
+    <div class="container">
+      <div class="eyebrow-container">
+        <div class="eyebrow-line left"></div>
+        <div class="eyebrow-pill">Deployment Gallery</div>
+        <div class="eyebrow-line right"></div>
+      </div>
+
+      <h2 class="section-title">Deployed in the real world.</h2>
+      <p class="section-subtitle">
+        Photos from our Arivon Smart Interactive TV installations in schools and BuildX hardware deployments in the
+        field.
+      </p>
+
+      <div class="gallery-filters" role="tablist" aria-label="Filter deployment gallery">
+        <button type="button" class="filter-btn active" data-filter="all">All Photos</button>
+        <button type="button" class="filter-btn" data-filter="arivon">Arivon School TVs</button>
+        <button type="button" class="filter-btn" data-filter="nutrivend">NutriVend Hardware</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+
+        <!-- Slot 1: Salem District AI Smart Board Inauguration -->
+        <article class="gallery-card" data-category="arivon">
+          <div class="gallery-media" onclick="openLightbox(this)">
+            <span class="gallery-badge-overlay">Inauguration</span>
+            <img src="assets/gallery/arivon-district-inauguration.jpg"
+              alt="Salem District School Education Department AI Smart Board inauguration with BuildX and Arivon"
+              data-fallback-label="Salem District Inauguration"
+              data-fallback-path="assets/gallery/arivon-district-inauguration.jpg"
+              onerror="handleGalleryFallback(this)">
+          </div>
+          <div class="gallery-body">
+            <div>
+              <h3 class="gallery-title">Salem District AI Smart Board Inauguration</h3>
+              <p class="gallery-caption">School Education Department officials, MLA, HMs and the BuildX team on stage
+                launching the AI Smart Board rollout in Salem.</p>
+            </div>
+            <div class="gallery-meta">
+              <span>School Education Dept.</span>
+              <span>Salem District</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slot 2: Official Stage Handover Ceremony -->
+        <article class="gallery-card" data-category="arivon">
+          <div class="gallery-media" onclick="openLightbox(this)">
+            <span class="gallery-badge-overlay">Handover Ceremony</span>
+            <img src="assets/gallery/arivon-launch-handover.jpg"
+              alt="Official Arivon and BuildX AI Smart Board presentation and handover ceremony on stage"
+              data-fallback-label="Official Launch Handover"
+              data-fallback-path="assets/gallery/arivon-launch-handover.jpg" onerror="handleGalleryFallback(this)">
+          </div>
+          <div class="gallery-body">
+            <div>
+              <h3 class="gallery-title">Arivon AI Smart Boards Distribution</h3>
+              <p class="gallery-caption">Formal distribution of the Arivon AI Smart Interactive Panels by MLA and Chief Education officer.</p>
+            </div>
+            <div class="gallery-meta">
+              <span>Launch Event</span>
+              <span>Arivon &times; BuildX</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slot 3: Live Multi-Touch & Whiteboard Demonstration -->
+        <article class="gallery-card" data-category="arivon">
+          <div class="gallery-media" onclick="openLightbox(this)">
+            <span class="gallery-badge-overlay">Live Demo</span>
+            <img src="assets/gallery/arivon-live-touch-demo.jpg"
+              alt="BuildX engineer demonstrating the 65-inch Arivon Smart Interactive Panel touch whiteboard"
+              data-fallback-label="Live Interactive Touch Demo"
+              data-fallback-path="assets/gallery/arivon-live-touch-demo.jpg" onerror="handleGalleryFallback(this)">
+          </div>
+          <div class="gallery-body">
+            <div>
+              <h3 class="gallery-title">Live Interactive Whiteboard Demonstration</h3>
+              <p class="gallery-caption">Live demonstration of the 65&quot; 4K UHD Arivon AI panel by our CTO to dignitaries.</p>
+            </div>
+            <div class="gallery-meta">
+              <span>Arivon 65&quot; AI Smart Board</span>
+              <span>BuildX CTO</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slot 4: Classroom Installation with Students -->
+        <article class="gallery-card" data-category="arivon">
+          <div class="gallery-media" onclick="openLightbox(this)">
+            <span class="gallery-badge-overlay">Classroom Install</span>
+            <img src="assets/gallery/arivon-school-classroom-students.jpg"
+              alt="Students in front of the wall-mounted Arivon AI Smart Interactive Panel in Salem school classroom"
+              data-fallback-label="Classroom Installation"
+              data-fallback-path="assets/gallery/arivon-school-classroom-students.jpg"
+              onerror="handleGalleryFallback(this)">
+          </div>
+          <div class="gallery-body">
+            <div>
+              <h3 class="gallery-title">Classroom Smart TV Installation — Salem</h3>
+              <p class="gallery-caption">Students standing beside the wall-mounted 65&quot; Arivon Smart Panel running
+                the bilingual classroom AI launcher.</p>
+            </div>
+            <div class="gallery-meta">
+              <span>Fort, Salem</span>
+              <span>Dec 2026</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slot 5: Faculty & Students Classroom Commissioning -->
+        <article class="gallery-card" data-category="arivon">
+          <div class="gallery-media" onclick="openLightbox(this)">
+            <span class="gallery-badge-overlay">Commissioned</span>
+            <img src="assets/gallery/arivon-school-faculty-students.jpg"
+              alt="School teachers and students beside the installed Arivon and BuildX Smart Panel in classroom"
+              data-fallback-label="Faculty &amp; Students Commissioning"
+              data-fallback-path="assets/gallery/arivon-school-faculty-students.jpg"
+              onerror="handleGalleryFallback(this)">
+          </div>
+          <div class="gallery-body">
+            <div>
+              <h3 class="gallery-title">Faculty &amp; Students Classroom Commissioning</h3>
+              <p class="gallery-caption">Teachers and SSLC students with the fully commissioned Arivon &amp; BuildX
+                Smart Panel inside the school classroom.</p>
+            </div>
+            <div class="gallery-meta">
+              <span>Salem, Tamil Nadu</span>
+              <span>Live in Class</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slot 6: NutriVend Hardware Dual-Angle Studio Showcase -->
+        <article class="gallery-card" data-category="nutrivend">
+          <div class="gallery-media" onclick="openLightbox(this)">
+            <span class="gallery-badge-overlay nutri">NutriVend Hardware</span>
+            <img src="assets/gallery/nutrivend-product-studio.png"
+              alt="NutriVend automated protein vending machine front and three-quarter studio views with kiosk touchscreen UI"
+              style="object-position: center center;">
+          </div>
+          <div class="gallery-body">
+            <div>
+              <h3 class="gallery-title">NutriVend Automated Protein Dispenser</h3>
+              <p class="gallery-caption">Front &amp; angled hardware studio showcase featuring the interactive NutriVend
+                Kiosk UI, precision dosing, and contactless UPI payments.</p>
+            </div>
+            <div class="gallery-meta">
+              <span>NutriVend Unit</span>
+              <span>Kiosk UI &bull; UPI</span>
+            </div>
+          </div>
+        </article>
+
       </div>
     </div>
   </section>
@@ -2017,167 +2178,6 @@
     </div>
   </section>
 
-  <!-- ======================== DEPLOYMENT GALLERY (READY FOR REAL SCHOOL TV PHOTOS) ======================== -->
-  <section class="section-gallery" id="gallery">
-    <div class="container">
-      <div class="eyebrow-container">
-        <div class="eyebrow-line left"></div>
-        <div class="eyebrow-pill">Deployment Gallery</div>
-        <div class="eyebrow-line right"></div>
-      </div>
-
-      <h2 class="section-title">Deployed in the real world.</h2>
-      <p class="section-subtitle">
-        Photos from our Arivon Smart Interactive TV installations in schools and BuildX hardware deployments in the
-        field.
-      </p>
-
-      <div class="gallery-filters" role="tablist" aria-label="Filter deployment gallery">
-        <button type="button" class="filter-btn active" data-filter="all">All Photos</button>
-        <button type="button" class="filter-btn" data-filter="arivon">Arivon School TVs</button>
-        <button type="button" class="filter-btn" data-filter="nutrivend">NutriVend Hardware</button>
-      </div>
-
-      <div class="gallery-grid" id="galleryGrid">
-
-        <!-- Slot 1: Salem District AI Smart Board Inauguration -->
-        <article class="gallery-card" data-category="arivon">
-          <div class="gallery-media" onclick="openLightbox(this)">
-            <span class="gallery-badge-overlay">Inauguration</span>
-            <img src="assets/gallery/arivon-district-inauguration.jpg"
-              alt="Salem District School Education Department AI Smart Board inauguration with BuildX and Arivon"
-              data-fallback-label="Salem District Inauguration"
-              data-fallback-path="assets/gallery/arivon-district-inauguration.jpg"
-              onerror="handleGalleryFallback(this)">
-          </div>
-          <div class="gallery-body">
-            <div>
-              <h3 class="gallery-title">Salem District AI Smart Board Inauguration</h3>
-              <p class="gallery-caption">School Education Department officials, educators, and the BuildX team on stage
-                launching the AI Smart Board rollout in Salem.</p>
-            </div>
-            <div class="gallery-meta">
-              <span>School Education Dept.</span>
-              <span>Salem District</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Slot 2: Official Stage Handover Ceremony -->
-        <article class="gallery-card" data-category="arivon">
-          <div class="gallery-media" onclick="openLightbox(this)">
-            <span class="gallery-badge-overlay">Handover Ceremony</span>
-            <img src="assets/gallery/arivon-launch-handover.jpg"
-              alt="Official Arivon and BuildX AI Smart Board presentation and handover ceremony on stage"
-              data-fallback-label="Official Launch Handover"
-              data-fallback-path="assets/gallery/arivon-launch-handover.jpg" onerror="handleGalleryFallback(this)">
-          </div>
-          <div class="gallery-body">
-            <div>
-              <h3 class="gallery-title">Official Arivon &amp; BuildX Launch Handover</h3>
-              <p class="gallery-caption">Formal presentation of the Arivon Smart Interactive Panel program to school
-                leadership and district dignitaries.</p>
-            </div>
-            <div class="gallery-meta">
-              <span>Launch Event</span>
-              <span>Arivon &times; BuildX</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Slot 3: Live Multi-Touch & Whiteboard Demonstration -->
-        <article class="gallery-card" data-category="arivon">
-          <div class="gallery-media" onclick="openLightbox(this)">
-            <span class="gallery-badge-overlay">Live Demo</span>
-            <img src="assets/gallery/arivon-live-touch-demo.jpg"
-              alt="BuildX engineer demonstrating the 65-inch Arivon Smart Interactive Panel touch whiteboard"
-              data-fallback-label="Live Interactive Touch Demo"
-              data-fallback-path="assets/gallery/arivon-live-touch-demo.jpg" onerror="handleGalleryFallback(this)">
-          </div>
-          <div class="gallery-body">
-            <div>
-              <h3 class="gallery-title">Live Interactive Whiteboard Demonstration</h3>
-              <p class="gallery-caption">Hands-on showcase of the 65&quot; 4K UHD Arivon panel's responsive touch canvas
-                and classroom teaching tools for officials.</p>
-            </div>
-            <div class="gallery-meta">
-              <span>65&quot; 4K Interactive TV</span>
-              <span>40-Point Touch</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Slot 4: Classroom Installation with Students -->
-        <article class="gallery-card" data-category="arivon">
-          <div class="gallery-media" onclick="openLightbox(this)">
-            <span class="gallery-badge-overlay">Classroom Install</span>
-            <img src="assets/gallery/arivon-school-classroom-students.jpg"
-              alt="Students in front of the wall-mounted Arivon AI Smart Interactive Panel in Salem school classroom"
-              data-fallback-label="Classroom Installation"
-              data-fallback-path="assets/gallery/arivon-school-classroom-students.jpg"
-              onerror="handleGalleryFallback(this)">
-          </div>
-          <div class="gallery-body">
-            <div>
-              <h3 class="gallery-title">Classroom Smart TV Installation — Salem</h3>
-              <p class="gallery-caption">Students standing beside the wall-mounted 65&quot; Arivon Smart Panel running
-                the bilingual classroom AI launcher.</p>
-            </div>
-            <div class="gallery-meta">
-              <span>Agraharam, Salem</span>
-              <span>Dec 2026</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Slot 5: Faculty & Students Classroom Commissioning -->
-        <article class="gallery-card" data-category="arivon">
-          <div class="gallery-media" onclick="openLightbox(this)">
-            <span class="gallery-badge-overlay">Commissioned</span>
-            <img src="assets/gallery/arivon-school-faculty-students.jpg"
-              alt="School teachers and students beside the installed Arivon and BuildX Smart Panel in classroom"
-              data-fallback-label="Faculty &amp; Students Commissioning"
-              data-fallback-path="assets/gallery/arivon-school-faculty-students.jpg"
-              onerror="handleGalleryFallback(this)">
-          </div>
-          <div class="gallery-body">
-            <div>
-              <h3 class="gallery-title">Faculty &amp; Students Classroom Commissioning</h3>
-              <p class="gallery-caption">Teachers and SSLC students with the fully commissioned Arivon &amp; BuildX
-                Smart Panel inside the school classroom.</p>
-            </div>
-            <div class="gallery-meta">
-              <span>Salem, Tamil Nadu</span>
-              <span>Live in Class</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Slot 6: NutriVend Hardware Dual-Angle Studio Showcase -->
-        <article class="gallery-card" data-category="nutrivend">
-          <div class="gallery-media" onclick="openLightbox(this)">
-            <span class="gallery-badge-overlay nutri">NutriVend Hardware</span>
-            <img src="assets/gallery/nutrivend-product-studio.png"
-              alt="NutriVend automated protein vending machine front and three-quarter studio views with kiosk touchscreen UI"
-              style="object-position: center center;">
-          </div>
-          <div class="gallery-body">
-            <div>
-              <h3 class="gallery-title">NutriVend Automated Protein Dispenser</h3>
-              <p class="gallery-caption">Front &amp; angled hardware studio showcase featuring the interactive NutriVend
-                Kiosk UI, precision dosing, and contactless UPI payments.</p>
-            </div>
-            <div class="gallery-meta">
-              <span>NutriVend Unit</span>
-              <span>Kiosk UI &bull; UPI</span>
-            </div>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
   <!-- ======================== HOW BUILDX WORKS ======================== -->
   <section class="section-steps">
     <div class="container">
@@ -2266,8 +2266,8 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 BUILDX PVT LTD &bull; SALEM, INDIA</span>
-        <a href="mailto:buildxorg@gmail.com" style="color:#94a3b8;">buildxorg@gmail.com</a>
+        <span>© 2026 BUILDX GROUPS PRIVATE LIMITED &bull; SALEM, INDIA</span>
+        <a href="mailto:contact@buildx.org.in" style="color:#94a3b8;">contact@buildx.org.in</a>
       </div>
     </div>
   </footer>
